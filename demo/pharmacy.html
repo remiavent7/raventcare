@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pharmacy connection · CollectCare</title><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="manifest" href="manifest.json">
-<meta name="description" content="How CollectCare connects patients, doctors' offices and pharmacies so a refill request can be followed from start to pickup.">
+<meta name="description" content="How CollectCare connects patients, doctors' offices and pharmacies so a refill request or an emergency transfer can be followed from start to pickup.">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef4fb;--s1:#fff;--s2:#f3f7fc;--line:#d6e2f0;--tx:#10233f;--mut:#4d6180;--ac:#1f6fd1;--ok:#0f7a4f;--okb:#e2f5ec;--bad:#b42318;--badb:#fdecea;--wa:#7a4b00;--wab:#fff7e6;--in:#4f5fd6;--inb:#ecefff}
@@ -72,6 +72,7 @@ select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 1
 <div class="row2"><div><label class="f" for="phm">Pharmacy</label><select id="phm"><option value="cvs">Retail pharmacy · Long Beach Blvd</option><option value="wag">Retail pharmacy · E 4th St</option></select></div><div><label class="f" for="emr">Doctor's system</label><select id="emr"><option value="athena">Practice EHR</option><option value="epic">Health-system EHR</option><option value="inbox">CollectCare practice inbox</option></select></div></div>
 <button class="btn" id="ask">Ask my doctor for a refill</button>
 <div id="patTl"></div>
+<a href="#transfer" style="font-size:13.5px;font-weight:700">Away from home or need it today? Transfer to another pharmacy →</a>
 <label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="pop" style="width:18px;height:18px"> Pop-up alerts on this device</label>
 </div>
 
@@ -84,6 +85,35 @@ select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 1
 </div>
 </div></div>
 <p class="note" style="margin-top:14px">Demo with sample patients. No real prescriptions are sent. Each step shows where the real update will come from once that connection is live.</p>
+</section>
+
+<section class="sec" id="transfer">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><span class="pill p-wa">Out of town · last minute</span><h2 style="margin-top:8px">Emergency pharmacy transfer</h2><p class="mut" style="font-size:14.5px;margin-top:4px;max-width:760px">Traveling, or need a medication today and your usual pharmacy can't fill it? Send one request. CollectCare alerts the new pharmacy's system, and that pharmacy moves the prescription over from your current pharmacy.</p></div>
+<button class="btn sec" id="xReset" style="width:auto;padding:9px 14px;font-size:13.5px">Start over</button></div>
+<div class="flow" style="margin-top:16px">
+
+<div class="col card"><div class="hd"><div class="ic" style="background:#e3eefc;color:var(--ac)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><div><h3>1 · Patient</h3><small>CollectCare app</small></div></div>
+<div id="xForm">
+<div><label class="f" for="xMed">Medication to transfer</label><select id="xMed"></select></div>
+<div style="margin-top:10px"><label class="f" for="xWhy">Why do you need it moved?</label><select id="xWhy"></select></div>
+<div class="row2" style="margin-top:10px"><div><label class="f" for="xCity">Where you are</label><select id="xCity"></select></div><div><label class="f" for="xBy">Needed by</label><select id="xBy"><option>As soon as possible</option><option>Later today</option><option>Tomorrow</option></select></div></div>
+<div style="margin-top:10px"><label class="f" for="xTo">Send to this pharmacy</label><select id="xTo"></select></div>
+<p class="mut" style="font-size:12.5px;margin-top:6px" id="xFrom"></p>
+<button class="btn" id="xAsk" style="margin-top:10px">Request emergency transfer</button>
+</div>
+<div id="xPat"></div>
+<p class="mut" style="font-size:12.5px">Controlled medications have stricter transfer rules, and some can't be transferred. The new pharmacist will tell you. If you're out of refills, a pharmacist may be able to give a short emergency supply, depending on state law. For a medical emergency, call 911.</p>
+</div>
+
+<div class="col card"><div class="hd"><div class="ic" style="background:#e2f5ec;color:var(--ok)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><h3>2 · New pharmacy</h3><small id="xNewSys">Pharmacy near you</small></div></div>
+<div id="xNew"></div>
+</div>
+
+<div class="col card"><div class="hd"><div class="ic" style="background:#fdf0e3;color:#9a4a00"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M12 11v6M9 14h6"/></svg></div><div><h3>3 · Current pharmacy</h3><small>Retail pharmacy · Long Beach Blvd</small></div></div>
+<div id="xOld"></div>
+</div>
+</div>
+<p class="note" style="margin-top:14px">Demo with sample patients. No real prescriptions are moved. Once the pharmacy connections are live, the alert goes straight to the new pharmacy's system, and the pharmacists complete the transfer pharmacist to pharmacist.</p>
 </section>
 
 <section class="sec"><h2>Connections</h2><p class="mut" style="font-size:14.5px;margin-top:4px">What each type of connection allows outside apps to do today, and the next step for CollectCare.</p>
@@ -162,6 +192,59 @@ $('pop').onchange=()=>{if($('pop').checked&&'Notification' in window&&Notificati
 window.addEventListener('storage',e=>{if(e.key===K){S=load();tick()}});
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$('wrap').className='v-'+b.dataset.v;history.replaceState(null,'','#'+b.dataset.v)});
 const h=location.hash.slice(1);if(['pat','doc','ph'].includes(h))document.querySelector(`#tabs [data-v="${h}"]`).click();
+
+// ---- Emergency pharmacy transfer ----
+const XK='ccXfer',HOME={n:'Retail pharmacy',a:'Long Beach Blvd'};
+const WHY=['Traveling out of town','My pharmacy is closed and I need it today','My pharmacy is out of stock','I lost or forgot my medication'];
+const XPH={
+ 'San Diego, CA':[{id:'sd1',n:'24-hour retail pharmacy',a:'Rosecrans St, San Diego',h:'Open 24 hours'},{id:'sd2',n:'Grocery store pharmacy',a:'Mission Valley, San Diego',h:'Open until 9 PM'}],
+ 'Las Vegas, NV':[{id:'lv1',n:'24-hour retail pharmacy',a:'S Las Vegas Blvd, Las Vegas',h:'Open 24 hours'},{id:'lv2',n:'Retail pharmacy',a:'W Sahara Ave, Las Vegas',h:'Open until 10 PM'}],
+ 'Sacramento, CA':[{id:'sa1',n:'Retail pharmacy',a:'J St, Sacramento',h:'Open until 9 PM'},{id:'sa2',n:'24-hour retail pharmacy',a:'Arden Way, Sacramento',h:'Open 24 hours'}],
+ 'Phoenix, AZ':[{id:'ph1',n:'24-hour retail pharmacy',a:'E Camelback Rd, Phoenix',h:'Open 24 hours'},{id:'ph2',n:'Grocery store pharmacy',a:'N 7th St, Phoenix',h:'Open until 9 PM'}]};
+const xFind=id=>{for(const c in XPH){const p=XPH[c].find(x=>x.id==id);if(p)return p}};
+function xSteps(r){const p=xFind(r.to);return [
+ ['req','You asked for an emergency transfer','CollectCare'],
+ ['alert','Alert sent to '+p.n+', '+p.a,'The new pharmacy\'s transfer-in connection'],
+ ['acc','New pharmacy accepted and asked for the prescription','Pharmacist on duty at the new pharmacy'],
+ ['sent',HOME.n+', '+HOME.a+' transferred it','Pharmacist-to-pharmacist transfer. The original is marked inactive at your home pharmacy.'],
+ ['fill','Being filled','The new pharmacy\'s system'],
+ ['ready','Ready for pickup',p.n+' · '+p.h],
+ ['pick','Picked up','Pharmacy pickup notice']]}
+let X=xLoad();
+function xLoad(){try{return JSON.parse(LS&&LS.getItem(XK)||'')||{r:null}}catch(e){return {r:null}}}
+function xSave(){try{LS&&LS.setItem(XK,JSON.stringify(X))}catch(e){}}
+function xStage(){const r=X.r;if(!r)return null;if(r.no)return 'no';for(const s of xSteps(r))if(!r.ev[s[0]])return s[0];return 'done'}
+function xTl(r){let cur=false;return '<ul class="tl">'+xSteps(r).map(s=>{const t=r.ev[s[0]];let cl='todo';
+ if(r.no&&s[0]=='acc')return `<li class="no"><i></i><div class="h"><b>The new pharmacy can't fill it</b><span class="t">${tm(r.no.t)}</span></div><span class="src">${esc(r.no.why)}</span></li>`;
+ if(t)cl='done';else if(!cur&&!r.no){cl='cur';cur=true}
+ return `<li class="${cl}"><i></i><div class="h"><b>${esc(s[1])}</b>${t?`<span class="t">${tm(t)}</span>`:''}</div><span class="src">${t||cl=='cur'?'Live source: '+esc(s[2]):''}</span></li>`}).join('')+'</ul>'}
+$('xMed').innerHTML=MEDS.map(m=>`<option value="${m.id}">${esc(m.who)} · ${esc(m.n)}</option>`).join('');
+$('xWhy').innerHTML=WHY.map(w=>`<option>${esc(w)}</option>`).join('');
+$('xCity').innerHTML=Object.keys(XPH).map(c=>`<option>${esc(c)}</option>`).join('');
+function xFill(){$('xTo').innerHTML=XPH[$('xCity').value].map(p=>`<option value="${p.id}">${esc(p.n)} · ${esc(p.a)} · ${esc(p.h)}</option>`).join('')}
+$('xFrom').textContent='Moving from: '+HOME.n+', '+HOME.a+' (your home pharmacy)';
+function xDraw(){const r=X.r,st=xStage(),open=!r||st=='done'||st=='no';
+ $('xForm').style.display=open?'':'none';
+ const p=r&&xFind(r.to);$('xNewSys').textContent=p?p.n+' · '+p.a:'Pharmacy near you';
+ $('xPat').innerHTML=r?`<div class="item"><span class="pill ${st=='done'?'p-ok':st=='no'?'p-mu':'p-wa'}" style="margin-bottom:6px">${st=='done'?'Transfer complete':st=='no'?'Choose another pharmacy':'Emergency transfer · '+esc(r.by)}</span><b>${esc(r.n)}</b><span class="m">${esc(r.who)} · ${esc(r.why)}</span>${xTl(r)}${st=='pick'?'<button class="btn ok" data-x="pick">I picked it up</button>':''}${st=='done'?'<p class="mut" style="font-size:12.5px;margin-top:6px">Back home? Ask your home pharmacy to transfer the remaining refills back.</p>':''}</div>`:'<div class="empty">Pick the medication and a pharmacy where you are. The request goes straight to that pharmacy.</div>';
+ if(!r||!r.ev.alert||r.no&&!r.ev.acc)$('xNew').innerHTML=r&&r.no?`<div class="item"><b>${esc(r.who)} · ${esc(r.n)}</b><span class="m">Declined: ${esc(r.no.why)}</span></div>`:'<div class="empty">No transfer alerts.</div>';
+ else if(st=='acc')$('xNew').innerHTML=`<div class="item new"><span class="pill p-in" style="margin-bottom:6px">Urgent transfer request</span><b>${esc(r.who)}</b><span class="m">${esc(r.n)}<br>Reason: ${esc(r.why)} · Needed: ${esc(r.by)}<br>Transfer from: ${esc(HOME.n)}, ${esc(HOME.a)}<br>Prescriber: ${esc(r.doc)}<br>From CollectCare at ${tm(r.ev.req)}</span></div>
+  <div class="row2"><button class="btn ok" data-x="acc">Accept and request it</button><button class="btn no" data-x="no">Can't fill it</button></div>
+  <p class="mut" style="font-size:12.5px">In the live version, this alert arrives in the pharmacy's own system through its transfer-in connection.</p>`;
+ else $('xNew').innerHTML=`<div class="item ${st=='ready'?'new':''}"><span class="pill ${st=='done'?'p-ok':'p-wa'}" style="margin-bottom:6px">${st=='sent'?'Waiting for transfer':st=='fill'||st=='ready'?'Filling':st=='pick'?'Waiting for pickup':'Picked up'}</span><b>${esc(r.who)}</b><span class="m">${esc(r.n)}</span></div>${st=='ready'?'<button class="btn" data-x="ready">Mark ready for pickup</button>':st=='pick'?'<button class="btn sec" data-x="pick">Patient picked it up</button>':''}`;
+ if(!r||!r.ev.acc)$('xOld').innerHTML='<div class="empty">No transfer requests.</div>';
+ else if(st=='sent')$('xOld').innerHTML=`<div class="item new"><span class="pill p-in" style="margin-bottom:6px">Transfer-out request</span><b>${esc(r.who)}</b><span class="m">${esc(r.n)}<br>To: ${esc(p.n)}, ${esc(p.a)}<br>Reason: ${esc(r.why)}</span></div><button class="btn" data-x="sent">Send transfer</button><p class="mut" style="font-size:12.5px">The pharmacist confirms and releases it. The original prescription becomes inactive here.</p>`;
+ else $('xOld').innerHTML=`<div class="item"><b>${esc(r.who)} · ${esc(r.n)}</b><span class="m">Transferred to ${esc(p.n)}, ${esc(p.a)} at ${tm(r.ev.sent)}. Inactive here.</span></div>`}
+let xLast=xStage();
+function xTick(){const st=xStage();if(st!==xLast&&X.r){const d=xSteps(X.r).find(s=>s[0]==xLast);if(X.r.no&&xLast=='acc')toast('The new pharmacy can\'t fill it',X.r.no.why+' Pick another pharmacy.');else if(d)toast(d[1],X.r.n+' · '+X.r.who)}xLast=st;xDraw()}
+function xLater(k,ms){setTimeout(()=>{X=xLoad();if(X.r&&!X.r.no&&!X.r.ev[k]){X.r.ev[k]=Date.now();xSave();xTick()}},ms)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||!X.r)return;const a=b.dataset.x,n=Date.now();
+ if(a=='no')X.r.no={t:n,why:'Out of stock at this location.'};else X.r.ev[a]=n;xSave();xTick();if(a=='sent')xLater('fill',1500)});
+$('xAsk').onclick=()=>{const m=MEDS.find(x=>x.id==$('xMed').value);X={r:{mid:m.id,who:m.who,n:m.n,doc:m.doc,why:$('xWhy').value,by:$('xBy').value,to:$('xTo').value,ev:{req:Date.now()}}};xSave();xLast=xStage();xDraw();xLater('alert',1400)};
+$('xCity').onchange=xFill;
+$('xReset').onclick=()=>{X={r:null};xSave();xLast=null;xDraw()};
+window.addEventListener('storage',e=>{if(e.key===XK){X=xLoad();xTick()}});
+xFill();xDraw();
 
 const PARTNERS=[
  {n:'Pharmacy chain with a public API',s:['Public API','p-ok'],what:['Refill a prescription from inside an app','Transfer a prescription in from another pharmacy','The pharmacy texts the patient when it is ready'],gap:'Does not send each step back to outside apps.',next:'Register on the pharmacy\'s developer portal for an API key.',l:[]},
