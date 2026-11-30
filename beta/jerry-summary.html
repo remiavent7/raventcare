@@ -20,6 +20,14 @@
    <div class="chips" id="per" style="margin-top:0"><button class="chip" data-p="7">Last 7 days</button><button class="chip on" data-p="14">Last 14 days</button><button class="chip" data-p="30">Last 30 days</button><button class="chip" data-p="90">Last 90 days</button></div>
    <div class="row" style="margin-top:6px"><button class="btn" id="pr">Print or save as PDF</button><button class="btn ghost" id="cp">Copy summary text</button><a class="btn ghost" id="toc" href="jerry.html">Add today's check-in</a><span class="mut" id="cpm" style="font-size:13px" role="status"></span></div></div>
  </div>
+ <div class="card noprint sendc" id="send" tabindex="-1"><h2>Send to my doctor before the visit</h2>
+  <p class="mut" id="swhen" style="font-size:14px;margin:0 0 8px"></p><div id="sst" role="status"></div>
+  <div class="row" id="sbtn" style="margin-top:6px"><button class="btn hidden" id="sshare">Share with the office</button><button class="btn ghost" id="smail">Email the office</button><button class="btn ghost" id="sportal">Copy for a patient portal message</button><button class="btn ghost" id="spdf">Save as PDF to attach</button><button class="btn ghost" id="sics">Remind me to send</button></div>
+  <div class="row hidden" id="sask" style="margin-top:8px;gap:8px"><span id="saskt" style="font-size:14px"></span><button class="btn sm" id="syes">Yes, mark as sent</button><button class="btn ghost sm" id="sno">Not yet</button></div>
+  <details id="soff" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;font-size:14px">Doctor's office contact (optional, saved on this device)</summary>
+   <div class="grid g2" style="gap:10px;margin-top:8px"><div><label class="f" for="semail">Office email</label><input type="email" id="semail" placeholder="frontdesk@clinic.com" autocomplete="off"></div>
+   <div><label class="f" for="surl">Patient portal link</label><input type="url" id="surl" placeholder="https://mychart.yourclinic.org" autocomplete="off"></div></div></details>
+  <p class="mut" style="font-size:12.5px;margin:10px 0 0">CollectCare never sends this for you. It goes from your own phone, email or patient portal, so you choose who sees it. Regular email is not encrypted; a patient portal message (such as MyChart) is the most private way to send it.</p></div>
  <div id="out"></div>
  <div class="card noprint"><h2>Questions for my doctor</h2><p class="mut" style="font-size:13.5px;margin:0 0 8px">Write them down now so you don't forget in the exam room. They print with your summary.</p>
   <form id="qf" class="row"><input type="text" id="qi" placeholder="Type a question" style="flex:1;min-width:200px" aria-label="New question"><button class="btn sm">Add</button></form>

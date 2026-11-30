@@ -90,11 +90,53 @@ function drawQ(){$('ql').innerHTML=D.questions.length?D.questions.map(q=>`<div c
 $('qf').onsubmit=e=>{e.preventDefault();const t=$('qi').value.trim();if(!t)return;D.questions.push({id:'q'+Date.now(),text:t});HB.save(M.mid,D);$('qi').value='';drawQ();build()};
 $('ql').onclick=e=>{const b=e.target.closest('[data-qx]');if(!b)return;D.questions=D.questions.filter(q=>q.id!=b.dataset.qx);HB.save(M.mid,D);drawQ();build()};
 $('per').onclick=e=>{const b=e.target.closest('button');if(!b)return;PER=+b.dataset.p;[...$('per').children].forEach(c=>c.classList.toggle('on',c==b));build()};
-['vd','vw','vr'].forEach(id=>$(id).oninput=()=>{D.visit={date:$('vd').value,with:$('vw').value.trim(),reason:$('vr').value.trim()};HB.save(M.mid,D);build()});
+['vd','vw','vr'].forEach(id=>$(id).oninput=()=>{D.visit=Object.assign({},D.visit,{date:$('vd').value,with:$('vw').value.trim(),reason:$('vr').value.trim()});HB.save(M.mid,D);build();drawSend()});
 $('pr').onclick=()=>window.print();
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(TXT);$('cpm').textContent='Copied. Paste it into your check-in form or a message to the office.'}catch(e){const t=document.createElement('textarea');t.value=TXT;document.body.appendChild(t);t.select();try{document.execCommand('copy');$('cpm').textContent='Copied.'}catch(_){$('cpm').textContent='Copy is blocked here. Use Print instead.'}t.remove()}};
 HB.guard($('sm'),()=>{M=HB.member();D=HB.load(M.mid);HB.memBar($('mem'),M,'jerry-summary.html');
  const q='?m='+encodeURIComponent(M.mid);$('nhb').href='jerry.html'+q;$('toc').href='jerry.html'+q;
  const v=D.visit||{};$('vd').value=v.date||'';$('vw').value=v.with||'';$('vr').value=v.reason||'';
  const p=new URLSearchParams(location.search).get('p');if(['7','14','30','90'].includes(p)){PER=+p;[...$('per').children].forEach(c=>c.classList.toggle('on',c.dataset.p==p))}
- drawQ();build()});
+ drawQ();build();drawSend();
+ if(location.hash=='#send'||new URLSearchParams(location.search).get('send')){const c=$('send');c.classList.add('hl');setTimeout(()=>{c.scrollIntoView({block:'start',behavior:'smooth'});c.focus({preventScroll:true})},150)}});
+
+/* Send before the visit: patient-mediated (share sheet, own email, portal message, PDF). Nothing is sent by CollectCare. */
+let ASK='';
+function off(){return D.office||(D.office={})}
+function dshort(s){return HB.fmt(s,{weekday:'short',month:'short',day:'numeric'})}
+function sendDay(v){const d=HB.pd(v.date);d.setDate(d.getDate()-2);const t=HB.pd(HB.ymd());return HB.ymd(d<t?t:d)}
+function subj(){const v=D.visit||{};return `Visit summary for ${M.name}${v.date?' - appointment '+HB.fmt(v.date,{month:'short',day:'numeric'}):''}`}
+function drawSend(){if(!M)return;const v=D.visit||{},n=HB.visitIn(v),o=off();let w;
+ if(!v.date)w='Add the appointment date above. Jerry will remind you when it is time to send.';
+ else if(n<0)w='This appointment date has passed. Change the date above for your next visit.';
+ else if(n==0)w='Your visit is today. Send it now, or show this page at check-in.';
+ else if(n<=2)w=`Your visit is ${n==1?'tomorrow':'in 2 days'} (${dshort(v.date)}). Now is a good time to send it so the office has it before you arrive.`;
+ else w=`Your visit is in ${n} days (${dshort(v.date)}). Best day to send: ${dshort(sendDay(v))}, so it includes your latest notes.`;
+ $('swhen').textContent=w;
+ $('sst').innerHTML=HB.wasSent(v)?`<div class="okmsg">Sent ${HB.fmt(v.sent.on,{month:'short',day:'numeric'})} by ${HB.esc(HB.HOW[v.sent.how]||v.sent.how)}. Added notes since then? Send it again. <button class="x" id="sundo">Undo</button></div>`:'';
+ if($('sundo'))$('sundo').onclick=()=>{delete D.visit.sent;HB.save(M.mid,D);drawSend()};
+ $('sshare').classList.toggle('hidden',!navigator.share);
+ $('sics').classList.toggle('hidden',!(v.date&&n>0));
+ $('smail').textContent=o.email?'Email '+o.email:'Email the office';
+ $('sportal').textContent=o.portal?'Copy and open my patient portal':'Copy for a patient portal message';
+ if(document.activeElement!==$('semail'))$('semail').value=o.email||'';if(document.activeElement!==$('surl'))$('surl').value=o.portal||''}
+function ask(how,msg){ASK=how;$('saskt').textContent=msg+' Did it send?';$('sask').classList.remove('hidden')}
+function markSent(how){D.visit=Object.assign({},D.visit,{sent:{for:(D.visit||{}).date||'',on:HB.ymd(),how}});HB.save(M.mid,D);$('sask').classList.add('hidden');drawSend()}
+async function copyTxt(){try{await navigator.clipboard.writeText(TXT);return true}catch(e){const t=document.createElement('textarea');t.value=TXT;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok}}
+$('sshare').onclick=async()=>{try{await navigator.share({title:subj(),text:TXT});markSent('shared')}catch(e){if(e&&e.name!=='AbortError')ask('shared','The share sheet closed.')}};
+$('smail').onclick=()=>{const o=off();let b=TXT;if(b.length>1800)b=b.slice(0,1800).replace(/\s+\S*$/,'')+'\n\n(Shortened to fit in an email. The full summary is attached as a PDF.)';
+ location.href='mailto:'+encodeURIComponent(o.email||'')+'?subject='+encodeURIComponent(subj())+'&body='+encodeURIComponent(b);
+ ask('email',TXT.length>1800?'Your email app opened with a shortened summary. For the full version, tap "Save as PDF to attach" and attach it.':'Your email app opened with the summary.')};
+$('sportal').onclick=async()=>{const ok=await copyTxt(),o=off();if(o.portal&&/^https:\/\//i.test(o.portal))window.open(o.portal,'_blank','noopener');
+ ask('portal',ok?'Copied. In your patient portal, start a new message to your doctor and paste it in.':'Copy is blocked here. Use "Save as PDF" and attach it in the portal instead.')};
+$('spdf').onclick=()=>{window.print();ask('pdf','Attach the saved PDF to a portal message or email to the office.')};
+$('syes').onclick=()=>markSent(ASK||'other');$('sno').onclick=()=>$('sask').classList.add('hidden');
+$('semail').onchange=()=>{const e=$('semail').value.trim();off().email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)?e:'';HB.save(M.mid,D);drawSend()};
+$('surl').onchange=()=>{let u=$('surl').value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;off().portal=/^https:\/\/[^\s]+\.[^\s]+/i.test(u)?u:'';HB.save(M.mid,D);drawSend()};
+$('sics').onclick=()=>{const v=D.visit||{};if(!v.date)return;const d=sendDay(v).replace(/-/g,''),pad=x=>String(x).padStart(2,'0'),n=new Date();
+ const st=n.getUTCFullYear()+pad(n.getUTCMonth()+1)+pad(n.getUTCDate())+'T'+pad(n.getUTCHours())+pad(n.getUTCMinutes())+'00Z';
+ const url=location.origin+location.pathname+'?m='+encodeURIComponent(M.mid)+'#send',e=s=>String(s||'').replace(/[\\,;]/g,c=>'\\'+c).replace(/\n/g,'\\n');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CollectCare//Jerry//EN','BEGIN:VEVENT','UID:jerry-send-'+v.date+'-'+M.mid+'@collectmycare.com','DTSTAMP:'+st,'DTSTART:'+d+'T090000','DTEND:'+d+'T091500',
+  'SUMMARY:'+e('Send '+M.first+"'s Jerry summary to the doctor"),'DESCRIPTION:'+e('Visit on '+HB.fmt(v.date,{weekday:'long',month:'long',day:'numeric'})+(v.with?' with '+v.with:'')+'. Open: '+url),'URL:'+url,
+  'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+e('Send your Jerry visit summary'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ HB.download('send-summary-'+v.date+'.ics',ics,'text/calendar');$('cpm').textContent=''};

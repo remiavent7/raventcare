@@ -246,6 +246,7 @@ dialog.qrd{max-width:440px;width:calc(100% - 24px)}
 .apd span{font-size:11px;font-weight:700;text-transform:uppercase}.apd b{font-size:21px}
 .apb{flex:1;min-width:0}
 .apa{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.sendnote{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff7e6;border:1px solid #f5d48a;color:#5b3d00;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:13.5px}
 .ug{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ui{display:flex;flex-direction:column;gap:3px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcfe}
 .ui.go{border-left:4px solid #f59e0b}.ui.ok{border-left:4px solid #16a34a}.ui.info{border-left:4px solid var(--ac)}

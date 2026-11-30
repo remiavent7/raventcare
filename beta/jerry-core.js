@@ -26,6 +26,15 @@ HB.flags=e=>{const f=[];(e.symptoms||[]).forEach(s=>{if(HB.RED.includes(s))f.pus
 HB.alertHTML=f=>`<div class="alert" role="alert"><b>Please don't wait on this.</b> You noted: ${f.map(HB.esc).join(', ')}. Jerry notes are not watched by a doctor or nurse in real time, and Jerry does not contact your doctor. If your doctor asked about this, call their office today.
 <div class="row"><a class="btn red sm" href="tel:911">Call 911 for an emergency</a>${f.includes('Thoughts of self-harm')?'<a class="btn red sm" href="tel:988">Call or text 988 (crisis line)</a>':''}<a class="btn ghost sm" href="./?urgent=1">Nearest urgent care</a></div></div>`;
 HB.botSVG='<img src="bot.svg" alt="">';
+/* Send-before-visit helpers. The patient sends the summary themselves (share, email, portal message);
+   CollectCare never sends it for them. */
+HB.visitIn=v=>v&&v.date?Math.round((HB.pd(v.date)-HB.pd(HB.ymd()))/864e5):null;
+HB.wasSent=v=>!!(v&&v.date&&v.sent&&v.sent.for==v.date);
+HB.HOW={shared:'shared from this device',email:'email',portal:'patient portal message',pdf:'PDF',other:'you'};
+HB.sendBan=(M,D)=>{const v=D.visit||{},n=HB.visitIn(v);if(n==null||n<0||n>3)return '';
+ const q='?m='+encodeURIComponent(M.mid),when=n==0?'today':n==1?'tomorrow':HB.fmt(v.date,{weekday:'long',month:'short',day:'numeric'});
+ if(HB.wasSent(v))return `<div class="sendban ok" role="status"><b>Summary sent ${HB.fmt(v.sent.on,{month:'short',day:'numeric'})}.</b> <span>${HB.esc(M.first)}'s visit${v.with?' with '+HB.esc(v.with):''} is ${when}. Added notes since then? <a href="jerry-summary.html${q}#send">Send an update</a></span></div>`;
+ return `<div class="sendban" role="status"><div><b>${HB.esc(M.first)}'s visit${v.with?' with '+HB.esc(v.with):''} is ${when}.</b><span>Send the Jerry summary now so the office has it before you arrive.</span></div><a class="btn sm" href="jerry-summary.html${q}#send">Send to my doctor</a></div>`};
 HB.lockSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 /* Gate: the person must be signed in to the private beta. Family members come from their account. */
 HB.guard=function(main,onOK){

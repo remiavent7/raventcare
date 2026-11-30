@@ -276,14 +276,16 @@
     const d = a.data, pad = n => String(n).padStart(2, '0'), st = new Date(d.date + 'T' + (d.time || '09:00')), en = new Date(st.getTime() + 36e5);
     const f = x => x.getUTCFullYear() + pad(x.getUTCMonth() + 1) + pad(x.getUTCDate()) + 'T' + pad(x.getUTCHours()) + pad(x.getUTCMinutes()) + '00Z';
     const e = s => String(s || '').replace(/[\\,;]/g, c => '\\' + c).replace(/\n/g, '\\n');
-    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CollectCare//Beta//EN', 'BEGIN:VEVENT', 'UID:' + a.id + '@collectmycare.com', 'DTSTAMP:' + f(new Date()), (d.time ? 'DTSTART:' + f(st) : 'DTSTART;VALUE=DATE:' + d.date.replace(/-/g, '')), (d.time ? 'DTEND:' + f(en) : ''), 'SUMMARY:' + e(first(m.full_name) + ': ' + (d.reason || 'Appointment') + (d.with ? ' with ' + d.with : '')), d.where ? 'LOCATION:' + e(d.where) : '', 'DESCRIPTION:' + e('Bring your insurance card. Open CollectCare for the check-in QR code.'), 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Appointment tomorrow', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CollectCare//Beta//EN', 'BEGIN:VEVENT', 'UID:' + a.id + '@collectmycare.com', 'DTSTAMP:' + f(new Date()), (d.time ? 'DTSTART:' + f(st) : 'DTSTART;VALUE=DATE:' + d.date.replace(/-/g, '')), (d.time ? 'DTEND:' + f(en) : ''), 'SUMMARY:' + e(first(m.full_name) + ': ' + (d.reason || 'Appointment') + (d.with ? ' with ' + d.with : '')), d.where ? 'LOCATION:' + e(d.where) : '', 'DESCRIPTION:' + e('Bring your insurance card. Open CollectCare for the check-in QR code. Two days before: send your Jerry visit summary to the office: ' + location.origin + location.pathname.replace(/[^/]*$/, '') + 'jerry-summary.html?m=' + encodeURIComponent(m.id) + '#send'), 'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:Send your Jerry visit summary to the doctor', 'END:VALARM', 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Appointment tomorrow', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
     const u = URL.createObjectURL(new Blob([body], { type: 'text/calendar' })), l = document.createElement('a'); l.href = u; l.download = 'appointment-' + d.date + '.ics'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
   }
   function apptCard(m) {
     const U = upcoming(m), f = first(m.full_name), q = '?m=' + encodeURIComponent(m.id);
     return `<div class="card apptc" id="s-appts"><div class="fh2"><h2>Upcoming appointments</h2><button class="btn ghost sm" data-act="addAppt">Add appointment</button></div>` +
-      (U.length ? U.map(a => { const dt = new Date(a.data.date + 'T12:00'); return `<div class="ap"><div class="apd"><span>${dt.toLocaleDateString('en-US', { month: 'short' })}</span><b>${dt.getDate()}</b></div><div class="apb"><b>${esc(a.data.reason || 'Appointment')}${a.data.with ? ' \u00b7 ' + esc(a.data.with) : ''}</b><div class="mut small">${esc(apptWhen(a))}${a.data.where ? ' \u00b7 ' + esc(a.data.where) : ''}</div>
-        <div class="apa"><a class="lnk small" href="jerry-summary.html${q}">Visit summary from Jerry</a><button class="lnk small" data-act="qr">Check-in QR</button><button class="lnk small" data-act="ics" data-id="${a.id}">Add to calendar</button><button class="lnk small" data-act="editItem" data-id="${a.id}">Edit</button></div></div></div>`; }).join('')
+      (U.length ? U.map(a => { const dt = new Date(a.data.date + 'T12:00'), jv = jerryData(m.id).visit || {}, sent = jv.sent && jv.sent.for === a.data.date && jv.date === a.data.date, dn = Math.round((new Date(a.data.date + 'T12:00') - new Date(localDay() + 'T12:00')) / 864e5);
+        const nudge = !sent && dn <= 3 ? `<div class="sendnote"><span>Send ${esc(f)}\u2019s Jerry summary so the office has it before the visit.</span><button class="btn sm" data-act="sendSum" data-id="${a.id}">Send to doctor</button></div>` : '';
+        return `<div class="ap"><div class="apd"><span>${dt.toLocaleDateString('en-US', { month: 'short' })}</span><b>${dt.getDate()}</b></div><div class="apb"><b>${esc(a.data.reason || 'Appointment')}${a.data.with ? ' \u00b7 ' + esc(a.data.with) : ''}</b><div class="mut small">${esc(apptWhen(a))}${a.data.where ? ' \u00b7 ' + esc(a.data.where) : ''}</div>
+        ${nudge}<div class="apa"><button class="lnk small" data-act="sendSum" data-id="${a.id}">${sent ? 'Summary sent \u00b7 send update' : 'Send Jerry summary to doctor'}</button><button class="lnk small" data-act="qr">Check-in QR</button><button class="lnk small" data-act="ics" data-id="${a.id}">Add to calendar</button><button class="lnk small" data-act="editItem" data-id="${a.id}">Edit</button></div></div></div>`; }).join('')
         : `<p class="mut small">No upcoming appointments for ${esc(f)}. Add one to get a calendar reminder, a check-in QR code and a visit summary from Jerry. Online booking comes later.</p>`) + '</div>';
   }
 
@@ -737,6 +739,13 @@
         showQR(m, false);
       } else if (act === 'ics') {
         const it = items.find(x => x.id === t.dataset.id); if (it) icsFor(it, m);
+      } else if (act === 'sendSum') {
+        // Hand the appointment to Jerry's summary page (on-device storage only), then open its send panel.
+        const it = items.find(x => x.id === t.dataset.id); if (!it || !m) return;
+        const J = jerryData(m.id), old = J.visit || {}; J.entries = J.entries || [];
+        J.visit = Object.assign(old.date === it.data.date ? old : {}, { date: it.data.date, with: it.data.with || old.with || '', reason: it.data.reason || old.reason || '' }); delete J.visit.sample;
+        try { localStorage.setItem('ccJB:v1:' + m.id, JSON.stringify(J)); } catch (e) {}
+        location.href = 'jerry-summary.html?m=' + encodeURIComponent(m.id) + '#send';
       } else if (act === 'addAppt') {
         const v = await ask('Add an appointment for ' + first(m.full_name), [['date', 'Date', 'date', 1], ['time', 'Time', 'time'], ['with', 'With (doctor or clinic)'], ['where', 'Where'], ['reason', 'Reason']], {}, 'Save'); if (!v) return;
         Object.keys(v).forEach(k => { if (!v[k]) delete v[k]; });

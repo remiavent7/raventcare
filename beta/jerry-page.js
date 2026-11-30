@@ -107,7 +107,7 @@ $('exp').onclick=()=>HB.download('health-bot-'+M.first.toLowerCase()+'-'+HB.ymd(
 $('del').onclick=()=>{if(confirm('Delete every Jerry note for '+M.first+' on this device? This cannot be undone.')){ocLS.removeItem(HB.key(M.mid));D=HB.load(M.mid);STEP=0;A=blank();drawAll()}};
 $('smp').onclick=()=>{HB.sample(M.mid);D=HB.load(M.mid);drawAll()};
 $('smpx').onclick=()=>{HB.clearSample(M.mid);D=HB.load(M.mid);drawAll()};
-function drawAll(){HB.memBar($('mem'),M,'jerry.html');HB.reqPatient($('reqs'),M.mid);buildSteps();drawPlan();drawChat();drawStrip();drawHist();document.querySelectorAll('.who').forEach(x=>x.textContent=M.first)}
+function drawAll(){HB.memBar($('mem'),M,'jerry.html');$('sendban').innerHTML=HB.sendBan(M,D);HB.reqPatient($('reqs'),M.mid);buildSteps();drawPlan();drawChat();drawStrip();drawHist();document.querySelectorAll('.who').forEach(x=>x.textContent=M.first)}
 HB.guard($('hb'),()=>{M=HB.member();D=HB.load(M.mid);A=blank();
  const q='?m='+encodeURIComponent(M.mid);$('nsum').href='jerry-summary.html'+q;$('tosum').href='jerry-summary.html'+q;
  if(D.entries.some(e=>e.date==HB.ymd()))STEP=-1;drawAll()});
