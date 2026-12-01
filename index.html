@@ -4,30 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>CollectCare · Coming soon</title>
+<title>CollectCare · A patient app from Ravent Care LLC</title>
+<meta name="description" content="CollectCare, from Ravent Care LLC, keeps a family's health records and insurance information in one place, controlled by the patient.">
 <link rel="icon" href="/logo.svg">
 <link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <style>
-:root{--ac:#1f6fd1;--tx:#10233f;--bg:#eef4fb}
+:root{--bg:#eef4fb;--s1:#fff;--line:#d6e2f0;--tx:#10233f;--mut:#4d6180;--ac:#1f6fd1;--ac2:#0ea5c6}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:24px}
-.c{max-width:460px;text-align:center}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:28px;letter-spacing:-.02em}
-.brand svg{width:44px;height:44px}
-h1{font-size:22px;margin:28px 0 10px}
-p{color:#4a5b75;line-height:1.55;margin:0 0 10px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Satoshi,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 a{color:var(--ac)}
-.s{font-size:14px;margin-top:28px}
-.pp{font-size:12px;margin-top:22px;color:#6b7a95}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:900;font-size:21px;letter-spacing:-.02em;color:var(--tx);text-decoration:none}
+.brand svg{width:32px;height:32px}
+.brand b{color:var(--ac);font-weight:900}
+header nav{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:15px;font-weight:700}
+header nav a{text-decoration:none}
+.signin{border:1px solid var(--line);padding:8px 14px;border-radius:10px;background:#fff}
+.hero{padding:72px 0 56px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);margin-bottom:16px}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;max-width:17ch;font-weight:900}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:58ch;margin:0 0 26px}
+.status{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 16px;font-size:15px;font-weight:500}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--ac2);display:inline-block}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.015em;margin:0 0 20px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:18px;margin:0 0 8px;font-weight:700}
+.card p{margin:0;color:var(--mut)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.two p{margin:0 0 12px;color:var(--mut);max-width:60ch}
+dl{margin:0;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:8px 22px}
+dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+dl div:last-child{border-bottom:0}
+dt{font-weight:700}
+dd{margin:0;color:var(--mut);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer .pp{width:100%;font-size:13px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero{padding:48px 0 40px}}
+@media (max-width:480px){header nav .hide-s{display:none}dl div{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
-<main class="c">
-<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C12 32.5 5.5 25.5 5.5 17.6 5.5 11.4 10.2 7 15.8 7c3.6 0 6.5 1.8 8.2 4.6C25.7 8.8 28.6 7 32.2 7 37.8 7 42.5 11.4 42.5 17.6 42.5 25.5 36 32.5 24 41Z" fill="none" stroke="#1f6fd1" stroke-width="5" stroke-linejoin="round"/><circle cx="24" cy="21.5" r="5" fill="#0ea5c6"/></svg><span>Collect<span style="color:var(--ac)">Care</span></span></div>
-<h1>Coming soon</h1>
-<p>We're getting CollectCare ready. Check back soon.</p>
-<p class="s">Invited to the private beta? <a href="/beta/">Sign in here</a>.</p>
-<p class="pp">Patent pending · U.S. App. No. 64/208,010</p>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CollectCare home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C12 32.5 5.5 25.5 5.5 17.6 5.5 11.4 10.2 7 15.8 7c3.6 0 6.5 1.8 8.2 4.6C25.7 8.8 28.6 7 32.2 7 37.8 7 42.5 11.4 42.5 17.6 42.5 25.5 36 32.5 24 41Z" fill="none" stroke="#1f6fd1" stroke-width="5" stroke-linejoin="round"/><circle cx="24" cy="21.5" r="5" fill="#0ea5c6"/></svg><span>Collect<b>Care</b></span></a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="#company">Company</a>
+      <a class="hide-s" href="#contact">Contact</a>
+      <a class="signin" href="/beta/">Beta sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero"><div class="wrap">
+    <span class="eyebrow">A patient app from Ravent Care LLC</span>
+    <h1>Your family's health records and insurance, in one place.</h1>
+    <p class="lead">CollectCare helps patients and caregivers keep medical records, insurance coverage and care-team details together, controlled by the patient, so every visit starts with the right information.</p>
+    <span class="status"><i aria-hidden="true"></i>Private beta now · Launching in January 2027</span>
+  </div></div>
+
+  <section aria-labelledby="what">
+    <div class="wrap">
+      <h2 id="what">What CollectCare does</h2>
+      <div class="grid">
+        <div class="card"><h3>Keeps records together</h3><p>One home for each family member's doctors, medicines and health files.</p></div>
+        <div class="card"><h3>Makes coverage clearer</h3><p>Links each person's care to the insurance plan they actually have.</p></div>
+        <div class="card"><h3>Puts patients in charge</h3><p>Patients decide what is shared, and with which doctor or caregiver.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="company" aria-labelledby="co">
+    <div class="wrap two">
+      <div>
+        <h2 id="co">About the company</h2>
+        <p>CollectCare is built and operated by Ravent Care LLC, a California company founded in 2026. Its founder has 15 years of experience launching new medical therapies.</p>
+        <p>The app is built around a 2026 federal rule that lets patients direct their doctors to send records to an app of their choice. <a href="/law.html">Read about your rights</a>.</p>
+      </div>
+      <dl id="contact">
+        <div><dt>Company</dt><dd>Ravent Care LLC (dba CollectCare)</dd></div>
+        <div><dt>Location</dt><dd>Redondo Beach, California, USA</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:remington@collectmycare.com">remington@collectmycare.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ravent Care LLC. All rights reserved.</span>
+    <nav aria-label="Footer">
+      <a href="/privacy.html">Privacy policy</a>
+      <a href="/law.html">Your rights</a>
+      <a href="/beta/">Beta sign in</a>
+    </nav>
+    <span class="pp">Patent pending · U.S. App. No. 64/208,010</span>
+  </div>
+</footer>
 </body>
 </html>
