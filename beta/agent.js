@@ -58,7 +58,7 @@
   });
 
   // Show the button only on the signed-in family dashboard.
-  function sync() { const on = document.body.classList.contains('dsk-on') || !!(document.getElementById('vFamily') && !document.getElementById('vFamily').hidden && B.state().user); if (!on) { fab.hidden = true; pn.hidden = true; } else if (pn.hidden) fab.hidden = false; }
+  function sync() { const on = document.body.classList.contains('dsk-on') || !!(document.getElementById('vFamily') && !document.getElementById('vFamily').hidden && B.state().user); if (!on) { if (!fab.hidden) fab.hidden = true; if (!pn.hidden) pn.hidden = true; } else if (pn.hidden && fab.hidden) fab.hidden = false; }
   new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
   sync();
 
