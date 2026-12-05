@@ -323,16 +323,22 @@ function summaryDoc(){
 }
 /* booking */
 function bkRender(){
-  const b=S.bk,slots=[["Mon, Dec 14","3:30 PM","Dr. Maya Patel · video"],["Tue, Dec 15","4:00 PM","Dr. Maya Patel · in person"],["Thu, Dec 17","8:15 AM","Lena Okafor, RD · nutrition"],["Fri, Dec 18","2:00 PM","Dr. Daniel Ruiz · pediatrician"]];
+  const b=S.bk;b.mode=b.mode||"in";const v=b.mode==="video";
+  const base=v?[["Mon, Dec 14","3:30 PM","Dr. Maya Patel","Pediatric GI"],["Tue, Dec 15","7:30 AM","Dr. Maya Patel","Pediatric GI"],["Thu, Dec 17","12:15 PM","Lena Okafor, RD","Nutrition"],["Fri, Dec 18","6:00 PM","Dr. Daniel Ruiz","Pediatrician"]]
+    :[["Tue, Dec 15","4:00 PM","Dr. Maya Patel","Pediatric GI"],["Wed, Dec 16","9:00 AM","Dr. Maya Patel","Pediatric GI"],["Thu, Dec 17","8:15 AM","Lena Okafor, RD","Nutrition"],["Fri, Dec 18","2:00 PM","Dr. Daniel Ruiz","Pediatrician"]];
+  const slots=base.map(x=>[x[0],x[1],x[2]+" · "+(v?"video":"in person"),x[3]]);
   openSheet(shHead("Book a visit")+`<div class="q"><div class="ql">For</div><div class="opts">${["christian","colin","margaret","chris"].map(id=>`<button class="opt ${b.who===id?"on":""}" data-bw="${id}">${M[id].first}</button>`).join("")}</div></div>
-  <div class="q"><div class="ql">Open times · in network</div><div class="slots">${slots.map((s,i)=>`<button class="slot ${b.slot===i?"on":""}" data-bs="${i}"><div class="t">${s[0]}</div><div class="sm">${s[1]}</div><div class="xs mut">${s[2]}</div></button>`).join("")}</div></div>
-  <div class="card sm" style="display:flex;gap:10px;align-items:center"><span style="color:var(--ok)">${I("shield",20)}</span><span><b>Checked with Anthem just now:</b> in network, ${b.who==="margaret"?"covered by Medicare + Plan G, $0":"family max met, you pay $0"}.</span></div>
-  <button class="btn full" data-a="bkdone" ${b.slot===null?"disabled":""}>Confirm · $0</button>`);
+  <div class="q"><div class="ql">Type of visit</div><div class="opts"><button class="opt ${!v?"on":""}" data-bm="in">In person</button><button class="opt ${v?"on":""}" data-bm="video">Video visit</button></div>
+  <div class="xs mut" style="margin-top:6px">${v?"Join from this app on your phone. No drive, no waiting room. Same $0 as in person.":"At the office. Check-in forms are filled out for you before you arrive."}</div></div>
+  <div class="q"><div class="ql">Open times · in network${v?" · video":""}</div><div class="slots">${slots.map((s,i)=>`<button class="slot ${b.slot===i?"on":""}" data-bs="${i}"><div class="t">${s[0]}</div><div class="sm">${s[1]}</div><div class="xs mut">${s[2]}</div></button>`).join("")}</div></div>
+  <div class="card sm" style="display:flex;gap:10px;align-items:center"><span style="color:var(--ok)">${I("shield",20)}</span><span><b>Checked with ${b.who==="margaret"?"Medicare":"Anthem"} just now:</b> ${v?"video visits covered, ":"in network, "}${b.who==="margaret"?"Medicare + Plan G, $0":"family max met, you pay $0"}.</span></div>
+  <button class="btn full" data-a="bkdone" ${b.slot===null?"disabled":""}>Send request · $0</button>`);
   S._slots=slots;
 }
-A.bkdone=function(){const b=S.bk,s=S._slots[b.slot];const ds={"Mon, Dec 14":"2026-12-14","Tue, Dec 15":"2026-12-15","Thu, Dec 17":"2026-12-17","Fri, Dec 18":"2026-12-18"}[s[0]];
-  S.booked={d:ds,t:s[1],who:b.who,ti:s[2].split(" · ")[1]==="nutrition"?"Nutrition visit":"New visit",place:s[2],kind:s[2].includes("video")?"video":"visit",cost:"$0"};save();
-  openSheet(shHead("Booked")+`<div class="done"><div class="big">${I("check",36,3)}</div><div class="bb" style="font-size:19px">${s[0]} · ${s[1]}</div><p class="sm mut" style="margin-top:6px">${M[b.who].first} with ${s[2]}. Check-in forms are already filled out from ${M[b.who].first}’s records, and it’s on the family calendar.</p></div><button class="btn full" data-a="close">Done</button>`);};
+A.bkdone=function(){const b=S.bk,s=S._slots[b.slot],v=b.mode==="video";const ds={"Mon, Dec 14":"2026-12-14","Tue, Dec 15":"2026-12-15","Wed, Dec 16":"2026-12-16","Thu, Dec 17":"2026-12-17","Fri, Dec 18":"2026-12-18"}[s[0]];
+  S.booked={d:ds,t:s[1],who:b.who,ti:(v?"Video visit · ":"")+(s[3]==="Nutrition"?"Nutrition":s[3]),place:s[2],kind:v?"video":"visit",cost:"$0"};save();render();
+  const f=M[b.who].first,cg=b.who==="margaret"?" Chris is added as her caregiver so he can join the call too.":"";
+  openSheet(shHead("Request confirmed")+`<div class="done"><div class="big">${I("check",36,3)}</div><div class="bb" style="font-size:19px">${s[0]} · ${s[1]}</div><p class="sm mut" style="margin-top:6px">${f} with ${s[2]}. ${v?"The video link is on the family calendar and in this app. Tap Join up to 10 minutes early. CollectCare sends "+f+"’s latest notes to the doctor before the call."+cg:"Check-in forms are already filled out from "+f+"’s records, and it’s on the family calendar."}</p></div><button class="btn full" data-a="close">Done</button>`);};
 
 /* specialist referral */
 const SP_WHO={gi:"christian",neuro:"margaret",endo:"margaret",obgyn:"colin",cardio:"margaret"};
@@ -383,7 +389,7 @@ function evSheet(i){const e=D.cal[i],m=M[e.who];
   if(e.kind==="rx")return A["rx-ready"]();
   openSheet(shHead(e.ti)+`<div class="card"><div class="row">${av(m)}<div><div class="b">${m.name}</div><div class="sm mut">${fmtD(e.d)} · ${e.t}</div></div></div><div class="sm" style="margin-top:12px;display:grid;gap:7px"><div class="between"><span class="mut">Where</span><b style="text-align:right">${e.place}</b></div><div class="between"><span class="mut">Cost</span><b style="color:${e.cost==="$0"?"var(--ok)":"var(--warn)"}">${e.cost}</b></div>${e.note?`<div class="mut">${e.note}</div>`:""}</div></div>
   <div class="card tight list"><div class="li"><span style="color:var(--ok)">${I("check",18,3)}</span><div class="grow"><div class="t">Check-in forms filled out</div><div class="d">From insurance, CVS and MyChart</div></div></div><div class="li"><span style="color:var(--ok)">${I("check",18,3)}</span><div class="grow"><div class="t">Coverage checked with ${m.plan==="medicare"?"Medicare":"Anthem"}</div><div class="d">${e.cost==="$0"?"Nothing due":"Estimate based on your deductible"}</div></div></div><div class="li"><span style="color:${e.who==="christian"&&!S.sent?"var(--warn)":"var(--ok)"}">${I(e.who==="christian"&&!S.sent?"alert":"check",18,2.6)}</span><div class="grow"><div class="t">Summary for the doctor</div><div class="d">${e.who==="christian"?(S.sent?"Sent to Dr. Patel":"Ready to send"):"Sent automatically the day before"}</div></div></div></div>
-  ${e.who==="christian"&&!S.sent?`<button class="btn full" data-a="summary">${I("send",17)} Send summary to Dr. Patel</button><div style="height:8px"></div>`:""}${e.kind==="video"?`<button class="btn full" data-a="close">${I("vid",17)} Join video visit (opens at 3:50 PM)</button>`:`<button class="btn sec2 full" data-a="close">${I("car",17)} Directions</button>`}`)}
+  ${e.who==="christian"&&!S.sent?`<button class="btn full" data-a="summary">${I("send",17)} Send summary to Dr. Patel</button><div style="height:8px"></div>`:""}${e.kind==="video"?`<button class="btn full" data-a="close">${I("vid",17)} Join video visit (opens 10 min before)</button>`:`<button class="btn sec2 full" data-a="close">${I("car",17)} Directions</button>`}`)}
 
 /* rx detail */
 function rxSheet(i){const r=D.rx[i],m=M[r.who];if(r.st[1]==="bad"&&!S.picked)return A["rx-ready"]();
@@ -403,7 +409,7 @@ function render(anim){
 $("#screen").addEventListener("scroll",e=>$("#top").classList.toggle("scrolled",e.target.scrollTop>4),{passive:true});
 
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-a],[data-tab],[data-m],[data-ev],[data-rx],[data-cl],[data-seg],[data-cf],[data-ci],[data-bw],[data-bs],[data-rf],[data-sp],[data-sx],[data-sw],[data-ss],[data-svt]");if(!t)return;
+  const t=e.target.closest("[data-a],[data-tab],[data-m],[data-ev],[data-rx],[data-cl],[data-seg],[data-cf],[data-ci],[data-bw],[data-bs],[data-bm],[data-rf],[data-sp],[data-sx],[data-sw],[data-ss],[data-svt]");if(!t)return;
   const d=t.dataset;
   if(d.tab){closeSheet();go(d.tab);return}
   if(d.m){closeSheet();if(d.m==="christian")S.seg=S.seg||"over";push({m:d.m});return}
@@ -414,6 +420,7 @@ document.addEventListener("click",e=>{
   if(d.cf){S.calF=d.cf;render();return}
   if(d.ci){const [k,v]=d.ci.split(":");S.ci[k]=k==="p"?+v:v;const st=sheet.scrollTop;ciRender();sheet.scrollTop=st;return}
   if(d.bw){S.bk.who=d.bw;const st=sheet.scrollTop;bkRender();sheet.scrollTop=st;return}
+  if(d.bm){S.bk.mode=d.bm;S.bk.slot=null;const st=sheet.scrollTop;bkRender();sheet.scrollTop=st;return}
   if(d.bs){S.bk.slot=+d.bs;const st=sheet.scrollTop;bkRender();sheet.scrollTop=st;return}
   if(d.sp){spList(d.sp);return}
   if(d.sx){S.sx={k:S.spk,i:+d.sx,who:SP_WHO[S.spk]||"chris",vt:"New patient",slot:null};spBook();return}

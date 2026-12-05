@@ -3,7 +3,7 @@
    No real patient data, no network calls to any database. */
 (function () {
   'use strict';
-  var KEY = 'ccTry:v6';
+  var KEY = 'ccTry:v7';
   var DAY = 864e5;
   function ymd(off) { var d = new Date(Date.now() + (off || 0) * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function iso(off) { return new Date(Date.now() + (off || 0) * DAY).toISOString(); }
@@ -82,7 +82,7 @@
 
     // Visits (past) and appointments (upcoming)
     add('christian', 'visit', { date: ymd(3), time: '08:00', with: 'Pediatric Infusion Center', where: 'Miller Children\u2019s, 2801 Atlantic Ave', reason: 'Infliximab infusion + labs (CRP, calprotectin, drug level)', notes: 'Jerry check-in summary goes to Dr. Patel the night before.' });
-    add('christian', 'visit', { date: ymd(10), time: '16:00', with: 'Maya Patel, MD', where: 'Video visit', reason: 'GI follow-up' });
+    add('christian', 'visit', { date: ymd(10), time: '16:00', mode: 'video', with: 'Maya Patel, MD', where: 'Video visit', reason: 'GI follow-up' });
     add('christian', 'visit', { date: ymd(-17), with: 'Maya Patel, MD', where: 'Miller Children\u2019s GI clinic', reason: 'Labs + GI visit. Remission confirmed.', billed: '1240', paid: '0' });
     add('christian', 'visit', { date: ymd(-53), with: 'Pediatric Infusion Center', where: 'Miller Children\u2019s', reason: 'Infliximab infusion', billed: '9860', paid: '0' });
     add('christian', 'visit', { date: ymd(-63), with: 'Miller Children\u2019s ER + hospital', where: 'Long Beach', reason: 'Crohn\u2019s flare. ER visit and 2-night stay.', billed: '18640', paid: '0', notes: 'Covered in full because his max was already met.' });
