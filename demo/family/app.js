@@ -85,6 +85,7 @@ function home(){
   if(!S.checked)h+=`<button class="alert pulse" data-a="checkin"><span class="ic blue">${I("bot",20)}</span><span style="flex:1"><div class="t">Christian’s check-in with Jerry</div><div class="d">2 minutes · goes to Dr. Patel before Tuesday’s infusion</div></span><span class="chev">${I("chev",18)}</span></button>`;
   else h+=`<button class="alert" data-a="checkin-res"><span class="ic green">${I("check",20,2.6)}</span><span style="flex:1"><div class="t">Christian checked in today</div><div class="d">Pain ${S.lastPain??1}/10 · ${S.sent?"sent to Dr. Patel":"tap to send to Dr. Patel"}</div></span><span class="chev">${I("chev",18)}</span></button>`;
   h+=`<button class="alert" data-a="conflict"><span class="ic amber">${I("car",20)}</span><span style="flex:1"><div class="t">Two visits Tuesday morning</div><div class="d">Christian 8:00 infusion and Colin 9:30 oncology. Plan the drive.</div></span><span class="chev">${I("chev",18)}</span></button>`;
+  h+=`<button class="alert" data-a="specialists"><span class="ic teal">${I("steth",20)}</span><span style="flex:1"><div class="t">Specialist referral</div><div class="d">10 specialists near you for any specialty · schedule in a tap</div></span><span class="chev">${I("chev",18)}</span></button>`;
   h+=`<div class="sec"><h2>Family</h2><a data-tab="fam">See all</a></div><div class="fam-strip">${D.members.map(m=>`<button data-m="${m.id}" style="--ring:${m.id==="christian"?"#0b8fb0":"transparent"}">${av(m)}<span>${m.first}</span></button>`).join("")}</div>`;
   h+=`<div class="sec"><h2>This week</h2><a data-tab="care">Calendar</a></div><div class="card tight timeline">${week.map(evRow).join("")}</div>`;
   h+=`<div class="sec"><h2>Christian at a glance</h2><a data-m="christian">Open</a></div>`;
@@ -208,6 +209,7 @@ function care(){
   if(cur)h+="</div>";
   if(S.booked)h=h.replace('<div class="sec"><h2>December</h2></div><div class="card tight timeline">',`<div class="sec"><h2>December</h2></div><div class="card tight timeline">${evRow(S.booked)}`);
   h+=`<button class="btn full" data-a="book" style="margin-top:6px">${I("plus",18)} Book a visit</button>`;
+  h+=`<div class="sec"><h2>Specialist referral</h2><a data-a="specialists">All</a></div><div class="card sm" style="margin-bottom:10px">Pick a specialty to see the 10 closest specialists near Long Beach and schedule. No referral needed on your plans.</div>${spGrid()}`;
   h+=`<div class="sec"><h2>Before every visit</h2></div><div class="card sm">CollectCare fills out check-in forms from what it already knows, checks the visit is covered, and can send a 1-page summary to the doctor. No clipboard.</div>`;
   return [header("Care","Everyone’s visits in one calendar"),h];
 }
@@ -332,6 +334,43 @@ A.bkdone=function(){const b=S.bk,s=S._slots[b.slot];const ds={"Mon, Dec 14":"202
   S.booked={d:ds,t:s[1],who:b.who,ti:s[2].split(" · ")[1]==="nutrition"?"Nutrition visit":"New visit",place:s[2],kind:s[2].includes("video")?"video":"visit",cost:"$0"};save();
   openSheet(shHead("Booked")+`<div class="done"><div class="big">${I("check",36,3)}</div><div class="bb" style="font-size:19px">${s[0]} · ${s[1]}</div><p class="sm mut" style="margin-top:6px">${M[b.who].first} with ${s[2]}. Check-in forms are already filled out from ${M[b.who].first}’s records, and it’s on the family calendar.</p></div><button class="btn full" data-a="close">Done</button>`);};
 
+/* specialist referral */
+const SP_WHO={gi:"christian",neuro:"margaret",endo:"margaret",obgyn:"colin",cardio:"margaret"};
+const SP_DAYS=["2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22"];
+const SP_TIMES=["8:00 AM","8:40 AM","9:20 AM","10:00 AM","10:45 AM","11:30 AM","1:00 PM","1:45 PM","2:30 PM","3:15 PM","4:00 PM","4:40 PM"];
+function spSlots(k,i){const seed=(k.charCodeAt(0)*7+k.length*13+i*29)%97,out=[];for(let j=0;j<4;j++){const di=(seed%3)+j*2+(i>5?1:0);out.push([SP_DAYS[Math.min(di,SP_DAYS.length-1)],SP_TIMES[(seed+j*5)%SP_TIMES.length]])}return out}
+function spNet(i){return i===3||i===8?["Check with Anthem","warn"]:["In network","ok"]}
+function spGrid(){return `<div class="spg">${Object.entries(D.spec).map(([k,s])=>`<button class="spb" data-sp="${k}"><b>${s.n}</b><span>${s.s} · 10 nearby</span></button>`).join("")}</div>`}
+A.specialists=function(){openSheet(shHead("Specialist referral")+`<p class="sm mut" style="margin-bottom:12px">Pick a specialty. We’ll show the 10 closest specialists to Long Beach and their open times. Your Anthem PPO doesn’t need a referral, and Margaret’s Medicare + Plan G doesn’t either.</p>${spGrid()}`)};
+function spList(k){
+  const s=D.spec[k];S.spk=k;
+  openSheet(shHead(s.n+" near you")+`<div class="sm mut" style="margin-bottom:10px">10 closest to Long Beach · closest first</div>
+  <div class="card tight list">${s.ps.map((p,i)=>{const sl=spSlots(k,i)[0],n=spNet(i);return `<div class="li" style="align-items:flex-start;flex-wrap:wrap"><span class="pnum2">${i+1}</span><div class="grow"><div class="t">${p.name}</div><div class="d">${p.sub?p.sub+" · ":""}${p.dist} mi · ${p.addr}</div><div class="d" style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${chip(n)}<span class="chip ac">Next: ${fmtD(sl[0]).replace(/^\w+, /,"")} · ${sl[1]}</span></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><a class="btn sec2 sm2" href="tel:${p.phone.replace(/\D/g,"")}">${I("phone",15)} Call</a><button class="btn sm2" data-sx="${i}">${I("cal",15)} Schedule</button></div></div></div>`}).join("")}</div>
+  <button class="btn sec2 full" data-a="specialists" style="margin-top:4px">${I("back",16)} Other specialties</button>
+  <p class="foot">Real offices and phone numbers from the national NPI provider registry and local listings. Network status and open times are demo samples.</p>`);
+}
+function spBook(){
+  const b=S.sx,s=D.spec[b.k],p=s.ps[b.i],sl=spSlots(b.k,b.i),n=spNet(b.i),med=b.who==="margaret";
+  openSheet(shHead("Schedule")+`<div class="card"><div class="b">${p.name}</div><div class="sm mut">${s.n} · ${p.dist} mi · ${p.addr}</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${chip(n)}${p.npi?`<span class="chip">NPI ${p.npi}</span>`:""}</div></div>
+  <div class="q"><div class="ql">Who is this for</div><div class="opts">${["chris","colin","christian","margaret"].map(id=>`<button class="opt ${b.who===id?"on":""}" data-sw="${id}">${M[id].first}</button>`).join("")}</div></div>
+  <div class="q"><div class="ql">Visit type</div><div class="opts">${["New patient","Follow-up","Video visit"].map(v=>`<button class="opt ${b.vt===v?"on":""}" data-svt="${v}">${v}</button>`).join("")}</div></div>
+  <div class="q"><div class="ql">Open times</div><div class="slots">${sl.map((x,i)=>`<button class="slot ${b.slot===i?"on":""}" data-ss="${i}"><div class="t">${fmtD(x[0])}</div><div class="sm">${x[1]}</div></button>`).join("")}</div></div>
+  <div class="card sm" style="display:flex;gap:10px;align-items:center"><span style="color:var(--ok)">${I("shield",20)}</span><span><b>Referral:</b> ${med?"not needed with Medicare + Plan G. You pay $0.":"not needed on the Anthem PPO. Family max met, so you pay $0."}${n[1]==="warn"?" We’ll confirm this office is in network before the visit.":""}</span></div>
+  <button class="btn full" data-a="spdone" ${b.slot===null?"disabled":""}>Confirm · $0</button>`);
+}
+A.spdone=function(){
+  const b=S.sx,s=D.spec[b.k],p=s.ps[b.i],x=spSlots(b.k,b.i)[b.slot],m=M[b.who];
+  const ev={d:x[0],t:x[1],who:b.who,ti:s.n+" · "+b.vt.toLowerCase(),place:p.name,kind:b.vt==="Video visit"?"video":"visit",cost:"$0",note:"Booked in CollectCare. "+p.addr+" · "+p.phone,sp:1};
+  S.appts=(S.appts||[]).concat([ev]);save();D.cal.push(ev);D.cal.sort((a,c)=>a.d<c.d?-1:a.d>c.d?1:0);render();
+  openSheet(shHead("Scheduled")+`<div class="done"><div class="big">${I("check",36,3)}</div><div class="bb" style="font-size:19px">${fmtD(x[0])} · ${x[1]}</div><p class="sm mut" style="margin-top:6px">${m.first} with ${p.name}, ${s.n.toLowerCase()}. It’s on the family calendar, check-in forms are filled out from ${m.first}’s records, and a reminder goes out the day before.</p></div>
+  <div class="card sm">${p.addr}<br><a href="tel:${p.phone.replace(/\D/g,"")}" style="color:var(--ac);font-weight:700">${p.phone}</a></div>
+  <button class="btn full" data-a="close">Done</button><div style="height:8px"></div><button class="btn sec2 full" data-tab="care">See the calendar</button>`);
+};
+(S.appts||[]).forEach(e=>D.cal.push(e));D.cal.sort((a,c)=>a.d<c.d?-1:a.d>c.d?1:0);
+const SP_BASE=D.cal.filter(e=>!e.sp).length;
+function spReset(){S.appts=[];for(let i=D.cal.length-1;i>=0;i--)if(D.cal[i].sp)D.cal.splice(i,1)}
+
 /* claim */
 function claimSheet(i){const c=D.claims[i],m=M[c.who];openSheet(shHead("Bill explained")+`<div class="card"><div class="row">${av(m)}<div><div class="b">${c.ti}</div><div class="sm mut">${m.first} · ${c.d}, 2026</div></div></div>
 <div class="sm" style="margin-top:12px;display:grid;gap:7px"><div class="between"><span class="mut">Hospital billed</span><b>${money(c.b)}</b></div><div class="between"><span class="mut">Anthem discount</span><b>−${money(c.b*.38)}</b></div><div class="between"><span class="mut">Anthem paid</span><b>${money(c.b*.62-c.y)}</b></div><div class="between" style="border-top:1px solid var(--line);padding-top:8px"><span class="b">You owe</span><b style="font-size:18px;color:${c.y?"var(--warn)":"var(--ok)"}">${money(c.y)}</b></div></div></div>
@@ -364,7 +403,7 @@ function render(anim){
 $("#screen").addEventListener("scroll",e=>$("#top").classList.toggle("scrolled",e.target.scrollTop>4),{passive:true});
 
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-a],[data-tab],[data-m],[data-ev],[data-rx],[data-cl],[data-seg],[data-cf],[data-ci],[data-bw],[data-bs],[data-rf]");if(!t)return;
+  const t=e.target.closest("[data-a],[data-tab],[data-m],[data-ev],[data-rx],[data-cl],[data-seg],[data-cf],[data-ci],[data-bw],[data-bs],[data-rf],[data-sp],[data-sx],[data-sw],[data-ss],[data-svt]");if(!t)return;
   const d=t.dataset;
   if(d.tab){closeSheet();go(d.tab);return}
   if(d.m){closeSheet();if(d.m==="christian")S.seg=S.seg||"over";push({m:d.m});return}
@@ -376,14 +415,19 @@ document.addEventListener("click",e=>{
   if(d.ci){const [k,v]=d.ci.split(":");S.ci[k]=k==="p"?+v:v;const st=sheet.scrollTop;ciRender();sheet.scrollTop=st;return}
   if(d.bw){S.bk.who=d.bw;const st=sheet.scrollTop;bkRender();sheet.scrollTop=st;return}
   if(d.bs){S.bk.slot=+d.bs;const st=sheet.scrollTop;bkRender();sheet.scrollTop=st;return}
+  if(d.sp){spList(d.sp);return}
+  if(d.sx){S.sx={k:S.spk,i:+d.sx,who:SP_WHO[S.spk]||"chris",vt:"New patient",slot:null};spBook();return}
+  if(d.sw){S.sx.who=d.sw;const st=sheet.scrollTop;spBook();sheet.scrollTop=st;return}
+  if(d.svt){S.sx.vt=d.svt;const st=sheet.scrollTop;spBook();sheet.scrollTop=st;return}
+  if(d.ss){S.sx.slot=+d.ss;const st=sheet.scrollTop;spBook();sheet.scrollTop=st;return}
   if(d.rf){S.refills[+d.rf]=1;save();closeSheet();render();toast("Refill sent to CVS · ready tomorrow");return}
   if(d.a&&A[d.a])A[d.a]();
 });
 
 /* reset demo: long-press the greeting */
-let lp;document.addEventListener("touchstart",e=>{if(e.target.closest(".top h1")){lp=setTimeout(()=>{localStorage.removeItem("ccFamS");Object.assign(S,{checked:false,picked:false,refills:{},sent:false,booked:null,seg:"over"});render();toast("Demo reset")},900)}},{passive:true});
+let lp;document.addEventListener("touchstart",e=>{if(e.target.closest(".top h1")){lp=setTimeout(()=>{localStorage.removeItem("ccFamS");Object.assign(S,{checked:false,picked:false,refills:{},sent:false,booked:null,seg:"over"});spReset();render();toast("Demo reset")},900)}},{passive:true});
 document.addEventListener("touchend",()=>clearTimeout(lp),{passive:true});
-document.addEventListener("dblclick",e=>{if(e.target.closest(".top h1")){localStorage.removeItem("ccFamS");Object.assign(S,{checked:false,picked:false,refills:{},sent:false,booked:null,seg:"over"});render();toast("Demo reset")}});
+document.addEventListener("dblclick",e=>{if(e.target.closest(".top h1")){localStorage.removeItem("ccFamS");Object.assign(S,{checked:false,picked:false,refills:{},sent:false,booked:null,seg:"over"});spReset();render();toast("Demo reset")}});
 
 /* gate (code shared with the main demo, remembered on this phone) */
 const H="96cd01cc31fb6d143b2489fd8ab0fb45eeb84c0fdb75de777eca3ee1fa908088";
