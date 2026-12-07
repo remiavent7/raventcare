@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Provider profile · CollectCare</title>
+<meta name="description" content="Provider profile from the national NPI registry: specialties, licenses, office, phone and virtual care options.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#eef4fb">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4fb;--s1:#fff;--s2:#f3f7fc;--line:#d6e2f0;--tx:#10233f;--mut:#4d6180;--ac:#1f6fd1;--ac-d:#1659ab;--ok:#0f7a55;--warn:#9a4a07;--red:#b3151f;--vc:#5b3fd1}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:Satoshi,system-ui,-apple-system,sans-serif;min-height:100vh;line-height:1.45}
+a{color:var(--ac)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:21px;letter-spacing:-.02em;color:var(--tx);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.hlink{font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--s1);padding:8px 14px;border-radius:99px;color:var(--tx)}
+.hlink:hover{border-color:var(--ac)}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:14px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:14px}
+.hero{display:flex;gap:16px;align-items:flex-start}
+.av{flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#1f6fd1,#0ea5c6);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;letter-spacing:.02em}
+.av.org{border-radius:16px}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;font-weight:900;line-height:1.1}
+.sp{font-size:15px;color:var(--ac);font-weight:700;margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:12.5px;font-weight:700;background:var(--s2);border:1px solid var(--line);padding:4px 10px;border-radius:99px;color:var(--tx)}
+.pill.ok{background:#e3f5ec;border-color:#bfe6d2;color:var(--ok)}
+.pill.vc{background:#efeafe;border-color:#d8cdfb;color:var(--vc)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts a,.acts button{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--s1);color:var(--tx);padding:9px 13px;border-radius:10px;min-height:42px;cursor:pointer}
+.acts .pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.acts .pri:hover{background:var(--ac-d)}
+.acts .vbtn{background:var(--vc);border-color:var(--vc);color:#fff}
+.acts a:hover,.acts button:hover{border-color:var(--ac)}
+.acts svg{width:16px;height:16px}
+h2{font-size:18px;font-weight:900;letter-spacing:-.01em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+h2 svg{width:20px;height:20px;color:var(--ac)}
+.vcard h2 svg{color:var(--vc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{flex-direction:column}}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px}
+dt{color:var(--mut);font-weight:700}
+dd{margin:0;overflow-wrap:anywhere}
+.mut{color:var(--mut);font-size:14px}
+.lic{list-style:none;padding:0;display:grid;gap:8px}
+.lic li{border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:10px 12px;font-size:14px}
+.lic b{display:block}
+.lic small{color:var(--mut)}
+.vcard{border-color:#d8cdfb;background:linear-gradient(180deg,#faf8ff,#fff)}
+.vlist{list-style:none;padding:0;display:grid;gap:10px;margin-top:4px}
+.vlist li{display:flex;gap:10px;font-size:14.5px}
+.vlist i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;margin-top:1px}
+.vlist i.y{background:#e3f5ec;color:var(--ok)}.vlist i.q{background:#fff3e0;color:var(--warn)}.vlist i.n{background:#fdecec;color:var(--red)}
+.vlist b{display:block}
+.vlist small{color:var(--mut);font-size:13px}
+.stchk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.stchk select{font:inherit;font-size:15px;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px;color:var(--tx)}
+.res{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:14px}
+.res.y{background:#e3f5ec;border:1px solid #bfe6d2;color:#0b4f37}
+.res.n{background:#fff1f1;border:1px solid #f3c5c8;color:#6b0f15}
+.note{background:#fff7ec;border:1px solid #f6d9b5;color:#6b3407;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+.sk{height:160px;border-radius:20px;background:linear-gradient(90deg,#e6eef8 0,#f4f8fd 40%,#e6eef8 80%);background-size:300% 100%;animation:sh 1.2s infinite linear;margin-top:14px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.msg{background:var(--s1);border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mut);margin-top:14px}
+.msg b{display:block;color:var(--tx);font-size:16px;margin-bottom:4px}
+.fine{font-size:12.5px;color:var(--mut);margin-top:24px;display:grid;gap:6px;max-width:80ch}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
+</style>
+<script src="/stats.js" defer></script></head>
+<body>
+<div class="wrap">
+<header>
+ <a class="brand" href="./find.html" aria-label="CollectCare provider search"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C12 32.5 5.5 25.5 5.5 17.6 5.5 11.4 10.2 7 15.8 7c3.6 0 6.5 1.8 8.2 4.6C25.7 8.8 28.6 7 32.2 7 37.8 7 42.5 11.4 42.5 17.6 42.5 25.5 36 32.5 24 41Z" fill="none" stroke="#1f6fd1" stroke-width="5" stroke-linejoin="round"/><circle cx="24" cy="21.5" r="5" fill="#0ea5c6"/></svg><span>Collect<span style="color:var(--ac)">Care</span></span></a>
+ <a class="hlink" href="./app.html">My CollectCare</a>
+</header>
+<main>
+<a class="back" id="back" href="./find.html">&larr; Back to search results</a>
+<div id="out"><div class="sk"></div><div class="sk"></div></div>
+<div class="fine">
+ <p>Profile details come from the CMS National Plan and Provider Enumeration System (NPPES), served through the <a href="https://clinicaltables.nlm.nih.gov/apidoc/npi_idv/v3/doc.html" target="_blank" rel="noopener">National Library of Medicine Clinical Tables API</a>, and are loaded fresh each time you open this page. Providers update their own registry records, so details can be out of date.</p>
+ <p>The registry does not say whether a provider offers video visits, takes new patients, takes your insurance or what their hours are. Call the office to confirm, and check with your insurer that they’re in network before the visit.</p>
+ <p>Ravent Care LLC (dba CollectCare) · Patent pending, U.S. App. No. 64/208,010 · collectmycare.com</p>
+</div>
+</main>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var P=new URLSearchParams(location.search),NPI=(P.get('npi')||'').replace(/\D/g,''),KIND=P.get('t')==='org'?'org':'doc',CAT=P.get('s')||'',DIST=P.get('d');
+var ret=P.get('ret');if(ret&&/^\?[\w%=&.+\-*~'()!]*$/.test(ret))$('back').href='./find.html'+ret;
+var ST={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',PR:'Puerto Rico',GU:'Guam',VI:'U.S. Virgin Islands'};
+var IC={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+dir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>',
+vid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>',
+id:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h4"/></svg>',
+pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+lic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clean(v){return v&&v!=='<UNAVAIL>'?v:''}
+function title(s){return (s||'').toLowerCase().replace(/(^|[\s\-\/'(&.])([a-z])/g,function(m,a,b){return a+b.toUpperCase()}).replace(/\b(Llc|Inc|Pc|Lp|Llp|Md|Do|Dds|Dmd|Np|Pa|Pt|Dpt|Od|Rn|Usa|Ii|Iii|Iv|Mri|Ct|Fqhc|Ucla|Usc|Hmo|Ppo)\b/g,function(m){return m.toUpperCase()}).replace(/\bMc([a-z])/g,function(m,a){return 'Mc'+a.toUpperCase()})}
+function orgName(n){var x=(n||'').replace(/[,\s]+(A\s+)?(PROFESSIONAL|MEDICAL|NURSING|DENTAL)?\s*(CORPORATION|CORP\.?|INC\.?|LLC|L\.L\.C\.?|PC|P\.C\.?|LP|LLP|PLLC|LTD\.?)\.?$/i,'');x=x.replace(/[,\s]+(INC\.?|LLC)$/i,'');return title(x||n)}
+function addrOf(a){if(!a)return '';var l2=clean(a.line2);return title(a.line1)+(l2?' '+title(l2):'')+', '+title(a.city)+', '+(a.state||'')+' '+(a.zip||'').slice(0,5)}
+function fmtDate(s){var m=(s||'').match(/^(\d\d)\/(\d\d)\/(\d{4})$/);if(!m)return '';return new Date(+m[3],+m[1]-1,+m[2]).toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+function taxName(t){if(!t)return '';return t.specialization?t.classification+' · '+t.specialization:t.classification}
+// specialties that usually need an in-person first visit
+var HANDS_ON=/Surgery|Surgeon|Orthop|Podiatr|Dentist|Chiropract|Physical Therap|Radiology|Imaging|Laboratory|Pharmac|Anesthes|Emergency|Hospitalist|Ophthalm|Optometr|Audiolog|Dialysis|Ambulatory Surgical|Hospital/i;
+var TELE_FRIENDLY=/Psychiatr|Psycholog|Counselor|Social Worker|Marriage|Family Medicine|Internal Medicine|General Practice|Nurse Practitioner|Physician Assistant|Pediatric|Endocrin|Dermatolog|Sleep|Allergy|Rheumatolog|Neurolog|Behavioral|Mental Health|Nutrition|Dietitian|Cardio|Gastro|Pulmon|Nephrolog|Infectious|Geriatric/i;
+
+function load(){
+ if(!NPI||NPI.length!==10){fail('That link is missing a provider number','Go back to the search and tap a provider to open their profile.');return}
+ var set=KIND==='org'?'npi_org':'npi_idv',ef=KIND==='org'?'NPI,name,licenses,addr_practice,addr_mailing,misc,provider_type,other_names':'NPI,name,licenses,addr_practice,addr_mailing,misc,provider_type,gender,other_names';
+ fetch('https://clinicaltables.nlm.nih.gov/api/'+set+'/v3/search?terms=&maxList=1&q='+encodeURIComponent('NPI:'+NPI)+'&ef='+ef).then(function(r){if(!r.ok)throw new Error('HTTP');return r.json()}).then(function(d){
+  if(!d||!d[0]){if(KIND==='doc'){KIND='org';return load()}fail('We couldn’t find NPI '+NPI,'The provider may have deactivated their number. Check the official NPI registry.');return}
+  var e=d[2],g=function(k){return e[k]?e[k][0]:null};
+  render({npi:NPI,name:g('name')||{},lic:g('licenses')||[],pa:g('addr_practice'),ma:g('addr_mailing'),misc:g('misc')||{},type:g('provider_type')||'',gender:g('gender'),other:g('other_names')})
+ }).catch(function(){fail('The provider registry didn’t respond','The national registry may be busy. Wait a moment and try again.',true)})
+}
+function fail(h,p,retry){$('out').innerHTML='<div class="msg"><b>'+esc(h)+'</b>'+esc(p)+(retry?'<br><button type="button" class="hlink" id="retry" style="margin-top:12px;cursor:pointer">Try again</button>':'')+'</div>';if(retry)$('retry').onclick=function(){$('out').innerHTML='<div class="sk"></div>';load()}}
+
+function render(x){
+ var doc=KIND==='doc',n=x.name,cred=clean(n.credential).replace(/\./g,'').trim().toUpperCase();
+ var nm=doc?title(((n.first||'')+' '+(clean(n.middle)?n.middle.charAt(0)+'. ':'')+(n.last||'')).replace(/\s+/g,' ').trim())+(clean(n.suffix)?' '+title(n.suffix):'')+(cred?', '+cred.replace(/\s*,\s*/g,', '):''):orgName(n.full);
+ var init=doc?((n.first||' ').charAt(0)+(n.last||' ').charAt(0)):orgName(n.full).replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(function(w){return w.charAt(0)}).join('');
+ var prim=x.lic.filter(function(l){return l.is_primary_taxonomy==='Y'})[0]||x.lic[0]||{};
+ var specs=[];x.lic.forEach(function(l){var t=taxName(l.taxonomy);if(t&&specs.indexOf(t)<0)specs.push(t)});
+ var primSpec=taxName(prim.taxonomy)||clean(x.type).replace(/^Physician\//,'');
+ var states=[];x.lic.forEach(function(l){if(l.lic_state&&states.indexOf(l.lic_state)<0)states.push(l.lic_state)});
+ var pa=x.pa||{},addr=addrOf(pa),ph=clean(pa.phone),tel=ph.replace(/\D/g,'').slice(-10),fax=clean(pa.fax)||(x.ma&&clean(x.ma.fax))||'';
+ var maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(nm.replace(/,.*$/,'')+' '+addr);
+ var since=fmtDate(x.misc.enumeration_date),upd=fmtDate(x.misc.last_update_date);
+ var medicare=x.lic.some(function(l){return l.medicare&&l.medicare.length});
+ var gen=doc&&x.gender?(x.gender==='F'?'Female':x.gender==='M'?'Male':''):'';
+ document.title=nm+' · Provider profile · CollectCare';
+ var bookBase='./find.html?book='+NPI+'&bt='+KIND+(CAT?'&bs='+encodeURIComponent(CAT):'');
+ var allSpec=specs.join(' ')+' '+x.type;
+ var hands=HANDS_ON.test(allSpec),tele=!hands&&TELE_FRIENDLY.test(allSpec);
+ var vcOK=doc&&!/Hospital|Laboratory|Pharmac|Ambulatory Surgical|Dialysis|Radiology/i.test(allSpec);
+
+ var h='<section class="card"><div class="hero"><div class="av'+(doc?'':' org')+'" aria-hidden="true">'+esc(init.toUpperCase())+'</div><div style="flex:1;min-width:0">'+
+  '<h1>'+esc(nm)+'</h1><div class="sp">'+esc(primSpec)+'</div>'+
+  '<div class="pills">'+(gen?'<span class="pill">'+gen+'</span>':'')+(DIST&&!isNaN(+DIST)?'<span class="pill">'+(+DIST<1?'Under 1':(+DIST).toFixed(1))+' mi away</span>':'')+
+  (states.length?'<span class="pill ok">Licensed in '+esc(states.join(', '))+'</span>':'')+(medicare?'<span class="pill">Medicare specialty on file</span>':'')+
+  (vcOK?'<span class="pill vc">Ask about video visits</span>':'')+'</div>'+
+  '<div class="acts"><a class="pri" href="'+bookBase+'&fmt=in">'+IC.cal+'Schedule appointment</a>'+
+  (vcOK?'<a class="vbtn" href="'+bookBase+'&fmt=video">'+IC.vid+'Request a video visit</a>':'')+
+  (tel.length===10?'<a href="tel:+1'+tel+'">'+IC.ph+'Call '+esc(ph)+'</a>':'')+
+  (addr?'<a href="'+maps+'" target="_blank" rel="noopener">'+IC.dir+'Directions</a>':'')+'</div></div></div></section>';
+
+ // Virtual care
+ if(vcOK){
+  h+='<section class="card vcard" id="virtual" aria-labelledby="vch"><h2 id="vch">'+IC.vid+'Virtual care</h2>'+
+  '<p class="mut">Video visits let you see this provider from home on your phone or computer. Here’s what we know, and what to ask.</p>'+
+  '<ul class="vlist" style="margin-top:12px">'+
+  (tele?'<li><i class="y">&#10003;</i><div><b>Often offered for this specialty</b><small>'+esc(primSpec)+' providers commonly do follow-ups, medication checks and many first visits by video.</small></div></li>':
+   hands?'<li><i class="q">?</i><div><b>Your first visit will probably be in person</b><small>'+esc(primSpec)+' usually needs an exam or procedure. Follow-ups and test result reviews are often done by video.</small></div></li>':
+   '<li><i class="q">?</i><div><b>Ask the office if they offer video visits</b><small>Many offices do for follow-ups and quick questions.</small></div></li>')+
+  '<li><i class="q">?</i><div><b>Not confirmed by the registry</b><small>The national registry doesn’t list who offers video visits. The office will tell you when you call.</small></div></li>'+
+  '<li><i class="y">&#10003;</i><div><b>Where you can be during the visit</b><small>'+(states.length?'Providers can usually only see you by video while you are physically in a state where they’re licensed: '+esc(states.map(function(s){return ST[s]||s}).join(', '))+'.':'The registry doesn’t list license states for this provider. Ask the office which states they can see you in.')+'</small></div></li>'+
+  '<li><i class="y">&#10003;</i><div><b>Insurance usually covers video visits</b><small>Most plans cover telehealth, sometimes at a lower copay. Check your plan before the visit.</small></div></li>'+
+  '</ul>'+
+  (states.length?'<div class="stchk"><label for="where" style="font-weight:700">Where will you be during the visit?</label><select id="where"><option value="">Choose a state</option>'+Object.keys(ST).map(function(k){return '<option value="'+k+'">'+ST[k]+'</option>'}).join('')+'</select></div><div id="whereres" aria-live="polite"></div>':'')+
+  '<div class="acts"><a class="vbtn" href="'+bookBase+'&fmt=video">'+IC.vid+'Request a video visit</a><a href="./visit.html">See how a CollectCare video visit works (demo)</a></div>'+
+  '</section>';
+ }
+
+ h+='<div class="grid">';
+ // Office
+ h+='<section class="card"><h2>'+IC.pin+(doc?'Office':'Location')+'</h2><dl>'+
+  (addr?'<dt>Address</dt><dd>'+esc(addr)+'</dd>':'')+
+  (ph?'<dt>Phone</dt><dd>'+(tel.length===10?'<a href="tel:+1'+tel+'">'+esc(ph)+'</a>':esc(ph))+'</dd>':'')+
+  (fax?'<dt>Fax</dt><dd>'+esc(fax)+'</dd>':'')+
+  (x.ma&&x.ma.full&&x.ma.full!==pa.full?'<dt>Mailing</dt><dd>'+esc(addrOf(x.ma))+'</dd>':'')+
+  '<dt>Hours</dt><dd class="mut">Not listed. Call the office.</dd>'+
+  '<dt>New patients</dt><dd class="mut">Not listed. Ask when you call.</dd></dl></section>';
+ // Insurance
+ h+='<section class="card"><h2>'+IC.shield+'Insurance</h2><p class="mut">The registry doesn’t show which plans this '+(doc?'provider':'place')+' takes. To check before you book:</p>'+
+  '<ul class="vlist" style="margin-top:10px"><li><i class="y">1</i><div><b>Ask the office</b><small>“Do you take my plan?” Read them the plan name from your card.</small></div></li>'+
+  '<li><i class="y">2</i><div><b>Confirm with your insurer</b><small>Call the member number on your card, or check your plan’s online directory. Your insurer’s answer is what counts.</small></div></li>'+
+  '<li><i class="y">3</i><div><b>See your costs in CollectCare</b><small><a href="./app.html">My CollectCare</a> shows your deductible, copays and what a visit may cost.</small></div></li></ul></section>';
+ h+='</div>';
+
+ // Specialties & licenses
+ h+='<section class="card"><h2>'+IC.lic+'Specialties and licenses</h2><ul class="lic">'+
+  x.lic.map(function(l){var t=l.taxonomy||{};return '<li><b>'+esc(taxName(t)||'Specialty not listed')+(l.is_primary_taxonomy==='Y'?' <span class="pill ok" style="margin-left:4px">Primary</span>':'')+'</b><small>'+esc(t.grouping||'')+(l.lic_state?' · License '+esc(l.lic_number||'')+' ('+esc(ST[l.lic_state]||l.lic_state)+')':'')+'</small></li>'}).join('')+'</ul>'+
+  (states.length?'<p class="mut" style="margin-top:10px">To check a license is active, look it up with the state medical board'+(states.indexOf('CA')>=0?', such as the <a href="https://search.dca.ca.gov/" target="_blank" rel="noopener">California license lookup</a>':'')+'.</p>':'')+'</section>';
+
+ // Registry
+ h+='<section class="card"><h2>'+IC.id+'Registry record</h2><dl>'+
+  '<dt>NPI</dt><dd>'+esc(NPI)+'</dd>'+
+  (since?'<dt>NPI since</dt><dd>'+since+'</dd>':'')+(upd?'<dt>Last updated</dt><dd>'+upd+'</dd>':'')+
+  (doc&&x.misc.is_sole_proprietor==='Y'?'<dt>Practice</dt><dd>Independent (sole proprietor)</dd>':'')+
+  (!doc&&x.misc.auth_official&&x.misc.auth_official.last?'<dt>Contact</dt><dd>'+esc(title((x.misc.auth_official.first||'')+' '+x.misc.auth_official.last))+(x.misc.auth_official.title?', '+esc(title(x.misc.auth_official.title)):'')+'</dd>':'')+
+  '<dt>Reviews</dt><dd class="mut">Not connected yet</dd>'+
+  '</dl><div class="acts"><a href="https://npiregistry.cms.hhs.gov/provider-view/'+esc(NPI)+'" target="_blank" rel="noopener">'+IC.id+'Official NPI record</a></div></section>';
+
+ $('out').innerHTML=h;
+ var w=$('where');if(w){w.addEventListener('change',function(){var v=w.value,r=$('whereres');if(!v){r.innerHTML='';return}
+  r.innerHTML=states.indexOf(v)>=0?'<div class="res y"><b>Good to go.</b> This provider is licensed in '+esc(ST[v])+', so a video visit while you’re there should be allowed. Confirm with the office.</div>':'<div class="res n"><b>Probably not allowed.</b> This provider isn’t licensed in '+esc(ST[v])+' in the registry. Most states require that, so plan to be in '+esc(states.map(function(s){return ST[s]||s}).join(' or '))+' for the visit, or ask the office.</div>'})}
+ if(location.hash==='#virtual'&&$('virtual'))$('virtual').scrollIntoView();
+}
+load();
+})();
+</script>
+</body>
+</html>
