@@ -6,7 +6,7 @@ function mk(n){var m={},mem={getItem:function(k){return k in m?m[k]:null},setIte
 window.ocLS=window.ocLS||mk('local');window.ocSS=window.ocSS||mk('session');
 })();
 const HB={};
-HB.GH="96cd01cc31fb6d143b2489fd8ab0fb45eeb84c0fdb75de777eca3ee1fa908088";
+HB.GH="98c91784bc8c4b5d4ef2840ade44c3084ef4989f9596ee36b98ce1201eebb8fe";
 HB.MEM=[
  {mid:'XEB71845203-01',name:'Chris Yates',first:'Chris',rel:'Subscriber',age:44},
  {mid:'XEB71845203-02',name:'Colin Yates',first:'Colin',rel:'Spouse',age:46},
@@ -37,7 +37,7 @@ HB.alertHTML=f=>`<div class="alert" role="alert"><b>Please don't wait on this.</
 HB.botSVG='<img src="bot.svg" alt="">';
 HB.lockSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 /* Gate: family code (same as the app), then the separate Health Bot password. */
-HB.PW="86bbd60e63d7f0aaaff28ce24e66ff28c6ed97d1abe4c87657159b99f8e2e0a9";
+HB.PW="bc22001efb5406358d4f0a47fdcbb02c529adf4d62e65a12cd444a333780c336";
 HB.guard=function(main,onOK){
  const ok=()=>ocSS.getItem('ocOK')=='1';
  const unlocked=()=>ocSS.getItem('ccHB:open')=='1';

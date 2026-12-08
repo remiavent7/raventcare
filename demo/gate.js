@@ -1,6 +1,6 @@
 /* Demo access gate: sample data only. Shares the "ocOK" session flag with the app's own gate. */
 (function(){
-  var H="96cd01cc31fb6d143b2489fd8ab0fb45eeb84c0fdb75de777eca3ee1fa908088";
+  var H="98c91784bc8c4b5d4ef2840ade44c3084ef4989f9596ee36b98ce1201eebb8fe";
   function ok(){try{return sessionStorage.getItem('ocOK')=='1'}catch(e){return false}}
   if(ok())return;
   document.documentElement.style.visibility='hidden';
