@@ -20,7 +20,8 @@ dialog{border:0;border-radius:18px;padding:22px;max-width:460px;width:calc(100% 
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.bar{height:10px;background:var(--s2);border-radius:99px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
 .idv{background:var(--s2);border-radius:12px;padding:12px;display:flex;flex-direction:column}
 @media(max-width:620px){.src{flex-wrap:wrap}.ac{width:100%;justify-content:flex-start}}
-.chip{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer}.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.seg{display:flex;gap:6px}.dtop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}#dirq,#plq{flex:1;min-width:180px;max-width:320px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:transparent;color:inherit}.drow{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.drow .bd{flex:1;min-width:0}.lg.sm{width:40px;height:40px;font-size:12px;flex:none}@media(max-width:560px){.drow{flex-wrap:wrap}.drow .ac{width:100%}.drow .ac .btn{width:100%}}</style><script src="/stats.js" defer></script></head><body>
+.chip{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer}.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.seg{display:flex;gap:6px}.dtop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}#dirq,#plq{flex:1;min-width:180px;max-width:320px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:transparent;color:inherit}.drow{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.drow .bd{flex:1;min-width:0}.lg.sm{width:40px;height:40px;font-size:12px;flex:none}@media(max-width:560px){.drow{flex-wrap:wrap}.drow .ac{width:100%}.drow .ac .btn{width:100%}}.lgo{width:92px;height:46px;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:5px 7px;flex:none;overflow:hidden}.lgo.sm{width:84px;height:42px}.lgo img{max-width:76px;max-height:34px;width:auto;height:auto;object-fit:contain;display:block}.lgo.sm img{max-width:68px;max-height:30px}.pop{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-bottom:4px}.pop button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 8px;cursor:pointer;flex:none;width:96px;height:52px;display:flex;align-items:center;justify-content:center;overflow:hidden}.pop button img{max-width:80px;max-height:36px;width:auto;height:auto;object-fit:contain}.pop button:hover{border-color:var(--ac)}
+</style><script src="/stats.js" defer></script></head><body>
 <div class="top"><div class="in"><a class="brand" href="app.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C12 32.5 5.5 25.5 5.5 17.6 5.5 11.4 10.2 7 15.8 7c3.6 0 6.5 1.8 8.2 4.6C25.7 8.8 28.6 7 32.2 7 37.8 7 42.5 11.4 42.5 17.6 42.5 25.5 36 32.5 24 41Z" fill="none" stroke="#1f6fd1" stroke-width="5" stroke-linejoin="round"/><circle cx="24" cy="21.5" r="5" fill="#0ea5c6"/></svg><span>Collect<span style="color:var(--ac)">Care</span></span></a>
 <nav><a href="app.html">Family</a><a href="connect.html" data-p="connect">Connect accounts</a><a href="privacy.html" data-p="privacy">Privacy</a><a href="law.html" data-p="law">Your rights</a><a href="partners.html" data-p="partners">For practices</a><a href="practice.html">Practice view</a></nav></div></div>
 <main>
@@ -34,7 +35,7 @@ dialog{border:0;border-radius:18px;padding:22px;max-width:460px;width:calc(100% 
 <div class="srcs" id="srcs"></div>
 <div class="card" id="pl"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Find your hospitals, doctors, pharmacies and apps</h2><span class="mut" id="plc" style="font-size:13px"></span></div>
 <p class="mut" style="font-size:14px;margin:6px 0 12px">An example of the local and national places patients can connect with CollectCare. Search or filter, add a place, then connect it above.</p>
-<div class="dtop"><div class="seg" id="pla" style="flex-wrap:wrap"><button class="chip on" data-a="All">All areas</button><button class="chip" data-a="Southern California">Southern California</button><button class="chip" data-a="Nationwide">Nationwide</button></div><input id="plq" type="search" placeholder="Search, for example UCLA or CVS" aria-label="Search places"></div>
+<div class="mut" style="font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px">Most popular</div><div class="pop" id="plp"></div><div class="dtop"><div class="seg" id="pla" style="flex-wrap:wrap"><button class="chip on" data-a="All">All areas</button><button class="chip" data-a="South Orange County">South Orange County</button><button class="chip" data-a="Southern California">Southern California</button><button class="chip" data-a="Nationwide">Nationwide</button></div><input id="plq" type="search" placeholder="Search, for example UCLA or CVS" aria-label="Search places"></div>
 <div class="chips" id="plk"></div><div id="pll" style="max-height:560px;overflow:auto"></div>
 <p class="mut" style="font-size:12px;margin:10px 0 0">Example list for this demo; connections are simulated. Live hospital connections use each system's public patient-access program and are confirmed by a live test. A listing does not mean an agreement with that organization.</p></div>
 <div class="card" id="dir"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Find your local plan</h2><span class="mut" id="dirc" style="font-size:13px"></span></div>
@@ -78,32 +79,134 @@ const PCAT={H:'Hospitals and health systems',R:'Pharmacies',L:'Labs and imaging'
 const PDESC={H:'Visits, test results, medications, allergies, immunizations and visit notes',R:'Prescriptions, refill dates, pickup status and what you paid',L:'Lab and imaging results, with reports when they are released',P:'Coverage, claims, deductible progress and prior authorizations',C:'Visit summaries, prescriptions and follow-up instructions',D:'Coverage, claims and network dentists or eye doctors',A:'Readings you choose to share, such as steps, heart rate, glucose or blood pressure',F:'Balance, contributions, card payments and receipts'};
 const PCOL={H:'#c2410c',R:'#b42318',L:'#0f6b4a',P:'#1f4f9c',C:'#0e7490',D:'#00467f',A:'#6d28d9',F:'#4a8a3c'};
 const EP='Epic MyChart sign-in',OR='Oracle Health patient portal sign-in',SC='Southern California',NA='Nationwide';
+const SO='South Orange County';
 const PL=[
- ['H','UCLA Health',SC,EP],['H','Cedars-Sinai',SC,EP],['H','Keck Medicine of USC',SC,OR],['H','Kaiser Permanente Southern California',SC,EP],['H','Providence Southern California',SC,EP],['H','MemorialCare',SC,EP],['H','Hoag',SC,EP],['H','UC Irvine Health',SC,EP],['H','UC San Diego Health',SC,EP],['H','Scripps Health',SC,EP],['H','Sharp HealthCare',SC,EP],['H',"Rady Children's",SC,EP],['H','Loma Linda University Health',SC,EP],['H','Arrowhead Regional Medical Center',SC,EP],['H','Eisenhower Health',SC,EP],['H','Prime Healthcare',SC,EP],['H','Cottage Health',SC,EP],['H','Adventist Health',SC,EP],
- ['H','Dignity Health',SC,OR],['H','LA County Health Services',SC,OR],["H","Children's Hospital Los Angeles",SC,OR],['H','CHOC Children\u2019s (Orange County)',SC,OR],['H','Torrance Memorial',SC,OR],['H','Huntington Health (Pasadena)',SC,OR],['H','MLK Community Hospital',SC,OR],['H','Pomona Valley Hospital Medical Center',SC,OR],['H','Antelope Valley Medical Center',SC,OR],['H','San Antonio Regional Hospital',SC,OR],['H','Palomar Health',SC,OR],['H','Tri-City Medical Center',SC,OR],['H','Ventura County Health Care Agency',SC,OR],['H','El Centro Regional Medical Center',SC,OR],
- ['H','Stanford Health Care',NA,EP],['H','UCSF Health',NA,EP],['H','Sutter Health',NA,EP],['H','Mayo Clinic',NA,EP],['H','Cleveland Clinic',NA,EP],['H','Johns Hopkins Medicine',NA,EP],['H','VA health care',NA,'VA.gov sign-in'],
- ['R','CVS Pharmacy',NA,'Pharmacy account sign-in'],['R','Walgreens',NA,'Pharmacy account sign-in'],['R','Walmart Pharmacy',NA,'Pharmacy account sign-in'],['R','Costco Pharmacy',NA,'Pharmacy account sign-in'],['R','Ralphs Pharmacy',SC,'Pharmacy account sign-in'],['R','Vons Pharmacy',SC,'Pharmacy account sign-in'],['R','Albertsons Pharmacy',NA,'Pharmacy account sign-in'],['R','Amazon Pharmacy',NA,'Pharmacy account sign-in'],['R','CVS Caremark (mail order)',NA,'Pharmacy benefit sign-in'],['R','Express Scripts',NA,'Pharmacy benefit sign-in'],['R','Optum Rx',NA,'Pharmacy benefit sign-in'],
- ['L','Quest Diagnostics',NA,'Lab patient portal sign-in'],['L','Labcorp',NA,'Lab patient portal sign-in'],['L','RadNet imaging',SC,'Imaging patient portal sign-in'],
- ['P','Medicare',NA,'Medicare.gov sign-in'],['P','Anthem Blue Cross',NA,'Health plan member sign-in'],['P','Blue Shield of California',SC,'Health plan member sign-in'],['P','Aetna',NA,'Health plan member sign-in'],['P','Cigna Healthcare',NA,'Health plan member sign-in'],['P','UnitedHealthcare',NA,'Health plan member sign-in'],['P','Humana',NA,'Health plan member sign-in'],['P','Kaiser Permanente health plan',SC,'Health plan member sign-in'],['P','Health Net',SC,'Health plan member sign-in'],['P','L.A. Care Health Plan',SC,'Health plan member sign-in'],['P','Molina Healthcare',NA,'Health plan member sign-in'],['P','Inland Empire Health Plan',SC,'Health plan member sign-in'],['P','CalOptima Health',SC,'Health plan member sign-in'],['P','SCAN Health Plan',SC,'Health plan member sign-in'],
- ['C','CVS MinuteClinic',NA,'Clinic account sign-in'],['C','One Medical',NA,'Clinic account sign-in'],['C','Teladoc Health',NA,'Virtual care account sign-in'],['C','AltaMed Health Services',SC,'Patient portal sign-in'],['C','Exer Urgent Care',SC,'Patient portal sign-in'],
- ['D','Delta Dental',NA,'Member sign-in'],['D','VSP Vision Care',NA,'Member sign-in'],['D','EyeMed',NA,'Member sign-in'],['D','Western Dental',SC,'Patient account sign-in'],
- ['A','Apple Health (iPhone)',NA,'Share from the Health app'],['A','Health Connect (Android)',NA,'Share from Health Connect'],['A','Fitbit',NA,'App account sign-in'],['A','Dexcom glucose monitor',NA,'App account sign-in'],['A','FreeStyle Libre glucose monitor',NA,'App account sign-in'],['A','Omron blood pressure monitor',NA,'App account sign-in'],['A','Withings',NA,'App account sign-in'],['A','Oura Ring',NA,'App account sign-in'],
- ['F','HealthEquity',NA,'Account sign-in'],['F','Fidelity HSA',NA,'Account sign-in'],['F','Optum Financial HSA',NA,'Account sign-in'],['F','HSA Bank',NA,'Account sign-in']
-].map(([c,t,area,how],i)=>{const ab=t.replace(/[^A-Za-z ]/g,'').split(' ').filter(w=>w&&!/^(of|the|and)$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();return {id:'pl'+i,r:'PL',c,t,k:PCAT[c],area,d:PDESC[c],via:how,login:t,col:PCOL[c],ab,n:12+((t.length*37+i*11)%180)}});
+ ["H","UCLA Health",SC,EP,"uclahealth.org",2],
+ ["H","Cedars-Sinai",SC,EP,"cedars-sinai.org",7],
+ ["H","Keck Medicine of USC",SC,OR,"keckmedicine.org",8],
+ ["H","Kaiser Permanente Southern California",SC,EP,"kp.org",3],
+ ["H","Providence Southern California",SC,EP,"providence.org",10],
+ ["H","MemorialCare",SC,EP,"memorialcare.org",0],
+ ["H","Hoag",SC,EP,"hoag.org",11],
+ ["H","UC Irvine Health",SC,EP,"ucihealth.org",0],
+ ["H","UC San Diego Health",SC,EP,"health.ucsd.edu",0],
+ ["H","Scripps Health",SC,EP,"scripps.org",0],
+ ["H","Sharp HealthCare",SC,EP,"sharp.com",0],
+ ["H","Rady Children's",SC,EP,"rchsd.org",0],
+ ["H","Loma Linda University Health",SC,EP,"lluh.org",0],
+ ["H","Arrowhead Regional Medical Center",SC,EP,"arrowheadregional.org",0],
+ ["H","Eisenhower Health",SC,EP,"",0],
+ ["H","Prime Healthcare",SC,EP,"primehealthcare.com",0],
+ ["H","Cottage Health",SC,EP,"cottagehealth.org",0],
+ ["H","Adventist Health",SC,EP,"adventisthealth.org",0],
+ ["H","Dignity Health",SC,OR,"dignityhealth.org",0],
+ ["H","LA County Health Services",SC,OR,"dhs.lacounty.gov",0],
+ ["H","Children's Hospital Los Angeles",SC,OR,"",0],
+ ["H","CHOC Children’s (Orange County)",SC,OR,"choc.org",0],
+ ["H","Torrance Memorial",SC,OR,"torrancememorial.org",0],
+ ["H","Huntington Health (Pasadena)",SC,OR,"huntingtonhealth.org",0],
+ ["H","MLK Community Hospital",SC,OR,"mlkch.org",0],
+ ["H","Pomona Valley Hospital Medical Center",SC,OR,"pvhmc.org",0],
+ ["H","Antelope Valley Medical Center",SC,OR,"avmc.org",0],
+ ["H","San Antonio Regional Hospital",SC,OR,"sarh.org",0],
+ ["H","Palomar Health",SC,OR,"palomarhealth.org",0],
+ ["H","Tri-City Medical Center",SC,OR,"",0],
+ ["H","Ventura County Health Care Agency",SC,OR,"vchca.org",0],
+ ["H","El Centro Regional Medical Center",SC,OR,"ecrmc.org",0],
+ ["H","Stanford Health Care",NA,EP,"stanfordhealthcare.org",0],
+ ["H","UCSF Health",NA,EP,"ucsfhealth.org",0],
+ ["H","Sutter Health",NA,EP,"sutterhealth.org",0],
+ ["H","Mayo Clinic",NA,EP,"mayoclinic.org",0],
+ ["H","Cleveland Clinic",NA,EP,"clevelandclinic.org",0],
+ ["H","Johns Hopkins Medicine",NA,EP,"hopkinsmedicine.org",0],
+ ["H","VA health care",NA,'VA.gov sign-in',"va.gov",0],
+ ["R","CVS Pharmacy",NA,'Pharmacy account sign-in',"cvs.com",1],
+ ["R","Walgreens",NA,'Pharmacy account sign-in',"walgreens.com",6],
+ ["R","Walmart Pharmacy",NA,'Pharmacy account sign-in',"walmart.com",0],
+ ["R","Costco Pharmacy",NA,'Pharmacy account sign-in',"costco.com",0],
+ ["R","Ralphs Pharmacy",SC,'Pharmacy account sign-in',"ralphs.com",0],
+ ["R","Vons Pharmacy",SC,'Pharmacy account sign-in',"vons.com",0],
+ ["R","Albertsons Pharmacy",NA,'Pharmacy account sign-in',"albertsons.com",0],
+ ["R","Amazon Pharmacy",NA,'Pharmacy account sign-in',"amazon.com",0],
+ ["R","CVS Caremark (mail order)",NA,'Pharmacy benefit sign-in',"caremark.com",0],
+ ["R","Express Scripts",NA,'Pharmacy benefit sign-in',"express-scripts.com",0],
+ ["R","Optum Rx",NA,'Pharmacy benefit sign-in',"optumrx.com",0],
+ ["L","Quest Diagnostics",NA,'Lab patient portal sign-in',"questdiagnostics.com",5],
+ ["L","Labcorp",NA,'Lab patient portal sign-in',"labcorp.com",4],
+ ["L","RadNet imaging",SC,'Imaging patient portal sign-in',"radnet.com",0],
+ ["P","Medicare",NA,'Medicare.gov sign-in',"medicare.gov",9],
+ ["P","Anthem Blue Cross",NA,'Health plan member sign-in',"anthem.com",13],
+ ["P","Blue Shield of California",SC,'Health plan member sign-in',"blueshieldca.com",12],
+ ["P","Aetna",NA,'Health plan member sign-in',"aetna.com",0],
+ ["P","Cigna Healthcare",NA,'Health plan member sign-in',"cigna.com",0],
+ ["P","UnitedHealthcare",NA,'Health plan member sign-in',"uhc.com",0],
+ ["P","Humana",NA,'Health plan member sign-in',"humana.com",0],
+ ["P","Kaiser Permanente health plan",SC,'Health plan member sign-in',"kp.org",14],
+ ["P","Health Net",SC,'Health plan member sign-in',"healthnet.com",0],
+ ["P","L.A. Care Health Plan",SC,'Health plan member sign-in',"",0],
+ ["P","Molina Healthcare",NA,'Health plan member sign-in',"molinahealthcare.com",0],
+ ["P","Inland Empire Health Plan",SC,'Health plan member sign-in',"",0],
+ ["P","CalOptima Health",SC,'Health plan member sign-in',"caloptima.org",0],
+ ["P","SCAN Health Plan",SC,'Health plan member sign-in',"scanhealthplan.com",0],
+ ["C","CVS MinuteClinic",NA,'Clinic account sign-in',"minuteclinic.com",0],
+ ["C","One Medical",NA,'Clinic account sign-in',"onemedical.com",0],
+ ["C","Teladoc Health",NA,'Virtual care account sign-in',"teladochealth.com",0],
+ ["C","AltaMed Health Services",SC,'Patient portal sign-in',"altamed.org",0],
+ ["C","Exer Urgent Care",SC,'Patient portal sign-in',"exerurgentcare.com",0],
+ ["D","Delta Dental",NA,'Member sign-in',"deltadental.com",0],
+ ["D","VSP Vision Care",NA,'Member sign-in',"vsp.com",0],
+ ["D","EyeMed",NA,'Member sign-in',"eyemed.com",0],
+ ["D","Western Dental",SC,'Patient account sign-in',"westerndental.com",0],
+ ["A","Apple Health (iPhone)",NA,'Share from the Health app',"apple.com",0],
+ ["A","Health Connect (Android)",NA,'Share from Health Connect',"android.com",0],
+ ["A","Fitbit",NA,'App account sign-in',"fitbit.com",0],
+ ["A","Dexcom glucose monitor",NA,'App account sign-in',"dexcom.com",0],
+ ["A","FreeStyle Libre glucose monitor",NA,'App account sign-in',"freestyle.abbott",0],
+ ["A","Omron blood pressure monitor",NA,'App account sign-in',"omronhealthcare.com",0],
+ ["A","Withings",NA,'App account sign-in',"withings.com",0],
+ ["A","Oura Ring",NA,'App account sign-in',"ouraring.com",0],
+ ["F","HealthEquity",NA,'Account sign-in',"healthequity.com",0],
+ ["F","Fidelity HSA",NA,'Account sign-in',"fidelity.com",0],
+ ["F","Optum Financial HSA",NA,'Account sign-in',"optumfinancial.com",0],
+ ["F","HSA Bank",NA,'Account sign-in',"hsabank.org",0],
+ ["H","Providence Mission Hospital Mission Viejo",SO,EP,"providence.org",15],
+ ["H","Providence Mission Hospital Laguna Beach",SO,EP,"providence.org",0],
+ ["H","Rady Children’s Hospital at Mission (Mission Viejo)",SO,'Providence MyChart sign-in',"choc.org",0],
+ ["H","MemorialCare Saddleback Medical Center (Laguna Hills)",SO,EP,"memorialcare.org",16],
+ ["H","Kaiser Permanente Irvine Medical Center",SO,EP,"kp.org",0],
+ ["H","Hoag Hospital Irvine",SO,EP,"hoag.org",0],
+ ["H","UCI Health — Irvine",SO,EP,"ucihealth.org",0],
+ ["C","Mission Heritage Medical Group (Mission Viejo, Laguna Niguel, San Clemente)",SO,'Providence MyChart sign-in',"psjhmedgroups.org",0],
+ ["C","Mission Heritage Urgent Care (Mission Viejo, Rancho Mission Viejo)",SO,'Providence MyChart sign-in',"psjhmedgroups.org",0],
+ ["C","Kaiser Permanente Mission Viejo, San Juan Capistrano and Aliso Viejo offices",SO,EP,"kp.org",0],
+ ["C","MemorialCare Medical Group (Rancho Santa Margarita)",SO,EP,"memorialcare.org",0],
+ ["C","Hoag Medical Group (Mission Viejo)",SO,EP,"hoag.org",0],
+ ["C","Optum (Mission Viejo, Laguna Niguel, Rancho Santa Margarita)",SO,'Patient portal sign-in',"optum.com",0],
+ ["C","Marque Urgent Care (Mission Viejo)",SO,'Patient portal sign-in',"marquemedical.com",0],
+ ["C","Camino Health Center (San Juan Capistrano)",SO,'Patient portal sign-in',"",0],
+ ["C","Laguna Beach Community Clinic",SO,'Patient portal sign-in',"lbclinic.org",0],
+ ["R","Pavilions Pharmacy (Laguna Niguel, Mission Viejo, San Clemente, Laguna Beach)",SO,'Pharmacy account sign-in',"pavilions.com",0],
+ ["L","Quest Diagnostics (Mission Viejo, San Clemente)",SO,'Lab patient portal sign-in',"questdiagnostics.com",0],
+ ["L","Labcorp (Mission Viejo, Laguna Hills)",SO,'Lab patient portal sign-in',"labcorp.com",0],
+ ["L","WaveImaging by RadNet and MemorialCare (Mission Viejo, San Clemente)",SO,'Imaging patient portal sign-in',"radnet.com",0],
+ ["D","Laguna Niguel Dental Group",SO,'Patient account sign-in',"lndental.com",0],
+ ["D","San Clemente Dental Group and Orthodontics",SO,'Patient account sign-in',"sanclementedental.com",0]
+].map(([c,t,area,how,dom,top],i)=>{const ab=t.replace(/[^A-Za-z ]/g,'').split(' ').filter(w=>w&&!/^(of|the|and)$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();return {id:'pl-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-'),r:'PL',c,t,k:PCAT[c],area,d:PDESC[c],via:how,login:t,col:PCOL[c],ab,logo:dom?'logos/'+dom+'.png':'',top,o:i,n:12+((t.length*37+i*11)%180)}}).sort((x,y)=>(x.top?x.top:999)-(y.top?y.top:999)||x.o-y.o);
 DIR.push(...PL);
+function LG(d,big){return d.logo?`<div class="lgo${big?'':' sm'}"><img src="${d.logo}" alt="${d.t} logo" loading="lazy" onerror="this.parentNode.outerHTML='<div class=&quot;lg sm&quot; style=&quot;background:${d.col}&quot;>${d.ab}</div>'"></div>`:`<div class="lg sm" style="background:${d.col}">${d.ab}</div>`}
 let PA_='All',PC='All',PQ='';
-function drawPl(){ldX();const mine=X[cur.mid]||[];const nm=cur.n.split(' ')[0];
+function drawPl(){ldX();if(!$('plp').innerHTML)$('plp').innerHTML=PL.filter(d=>d.top&&d.logo&&d.area!=SO).map(d=>`<button type="button" data-q="${d.t}" title="${d.t}"><img src="${d.logo}" alt="${d.t}"></button>`).join('');const mine=X[cur.mid]||[];const nm=cur.n.split(' ')[0];
  $('plk').innerHTML=['All',...Object.keys(PCAT)].map(c=>`<button class="chip${c==PC?' on':''}" data-c="${c}">${c=='All'?'Everything':PCAT[c]}</button>`).join('');
- const q=PQ.toLowerCase(),list=PL.filter(d=>(PA_=='All'||d.area==PA_)&&(PC=='All'||d.c==PC)&&(!q||(d.t+' '+d.k+' '+d.area).toLowerCase().includes(q)));
+ const q=PQ.toLowerCase(),list=PL.filter(d=>(PA_=='All'||d.area==PA_||(PA_==SC&&d.area==SO))&&(PC=='All'||d.c==PC)&&(!q||(d.t+' '+d.k+' '+d.area).toLowerCase().includes(q)));
  $('plc').textContent=list.length+' of '+PL.length+' places';
- $('pll').innerHTML=list.length?list.map(d=>{const has=mine.includes(d.id);return `<div class="drow"><div class="lg sm" style="background:${d.col}">${d.ab}</div><div class="bd"><b>${d.t}</b> <span class="tag">${d.k}</span> <span class="tag" style="background:#e3eefc;color:var(--ac)">${d.area}</span><div class="mut" style="font-size:13px">${d.via}</div></div><div class="ac">${has?`<button class="btn ghost" data-rm="${d.id}">Added \u2713</button>`:`<button class="btn" data-ad="${d.id}">Add for ${nm}</button>`}</div></div>`}).join(''):'<p class="mut">No places match your search.</p>'}
+ $('pll').innerHTML=list.length?list.map(d=>{const has=mine.includes(d.id);return `<div class="drow">${LG(d)}<div class="bd"><b>${d.t}</b>${d.top?' <span class="tag" style="background:#fff4d6;color:#8a5a00">Popular</span>':''} <span class="tag">${d.k}</span> <span class="tag" style="background:#e3eefc;color:var(--ac)">${d.area}</span><div class="mut" style="font-size:13px">${d.via}</div></div><div class="ac">${has?`<button class="btn ghost" data-rm="${d.id}">Added \u2713</button>`:`<button class="btn" data-ad="${d.id}">Add for ${nm}</button>`}</div></div>`}).join(''):'<p class="mut">No places match your search.</p>'}
 let DR='LA',DK='All',DQ='';
 function drawDir(){drawPl();ldX();const mine=X[cur.mid]||[];const nm=cur.n.split(' ')[0];
  const kinds=['All',MC,MM,CC,PA].filter(k=>k=='All'||DIR.some(d=>d.r==DR&&d.k==k));if(!kinds.includes(DK))DK='All';
  $('dirk').innerHTML=kinds.map(k=>`<button class="chip${k==DK?' on':''}" data-k="${k}">${k=='All'?'All plans':k}</button>`).join('');
  const q=DQ.toLowerCase(),list=DIR.filter(d=>d.r==DR&&(DK=='All'||d.k==DK)&&(!q||(d.t+' '+d.d).toLowerCase().includes(q)));
  $('dirc').textContent=list.length+' plan'+(list.length==1?'':'s')+' in '+(DR=='LA'?'Los Angeles County':'San Diego County');
- $('dirl').innerHTML=list.length?list.map(d=>{const has=mine.includes(d.id);return `<div class="drow"><div class="lg sm" style="background:${d.col}">${d.ab}</div><div class="bd"><b>${d.t}</b> <span class="tag">${d.k}</span><div class="mut" style="font-size:13px">${d.d}</div></div><div class="ac">${has?`<button class="btn ghost" data-rm="${d.id}">Added \u2713</button>`:`<button class="btn" data-ad="${d.id}">Add for ${nm}</button>`}</div></div>`}).join(''):'<p class="mut">No plans match your search.</p>'}
+ $('dirl').innerHTML=list.length?list.map(d=>{const has=mine.includes(d.id);return `<div class="drow">${LG(d)}<div class="bd"><b>${d.t}</b>${d.top?' <span class="tag" style="background:#fff4d6;color:#8a5a00">Popular</span>':''} <span class="tag">${d.k}</span><div class="mut" style="font-size:13px">${d.d}</div></div><div class="ac">${has?`<button class="btn ghost" data-rm="${d.id}">Added \u2713</button>`:`<button class="btn" data-ad="${d.id}">Add for ${nm}</button>`}</div></div>`}).join(''):'<p class="mut">No plans match your search.</p>'}
 let C={},L=[],cur=M[0];
 const ld=()=>{try{C=JSON.parse(ocLS.getItem('ocConn')||'{}');L=JSON.parse(ocLS.getItem('ocLog')||'[]')}catch(e){}};
 const sv=()=>{ocLS.setItem('ocConn',JSON.stringify(C));ocLS.setItem('ocLog',JSON.stringify(L.slice(0,30)))};
@@ -112,7 +215,7 @@ const $=id=>document.getElementById(id);
 function who(p){return {self:'You can connect your own accounts.',adult:`${p.n.split(' ')[0]} is an adult, so ${p.n.split(' ')[0]} approves each connection. We send ${p.c=='adult'?'a text':'an invite'} to confirm before anything is shared with you.`,minor:`${p.n.split(' ')[0]} is under 18. As a parent you can connect these accounts. Some teen visits may stay private under California law.`,care:`You are Margaret's caregiver. You need her permission, or a healthcare proxy, to connect her accounts. She can see and remove your access any time.`}[p.c]}
 function draw(){ld();$('mem').innerHTML=M.map((p,i)=>`<button data-i="${i}" class="${p===cur?'on':''}"><b>${p.n.split(' ')[0]}</b><span>${Object.keys(C).filter(k=>k.startsWith(p.mid+'|')).length}/${S(p).length} linked</span></button>`).join('');
  $('who').innerHTML='<b>'+cur.n+'</b> · '+cur.r+'. '+who(cur);
- $('srcs').innerHTML=S(cur).map(s=>{const k=cur.mid+'|'+s.id,on=C[k];return `<div class="src card"><div class="lg" style="background:${s.col}">${s.ab}</div><div class="bd"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${s.t}</b><span class="tag">${s.k}</span>${on?'<span class="tag ok">Connected</span>':''}</div><div class="mut" style="font-size:13.5px">${s.d}</div><div class="mut" style="font-size:12px;margin-top:2px">${s.via}</div>${on?`<div style="font-size:13px;margin-top:4px">${s.n} records · last synced ${tm(on)}</div>`:''}</div><div class="ac">${on?`<button class="btn ghost" data-a="sync" data-s="${s.id}">Sync now</button><button class="btn red" data-a="off" data-s="${s.id}">Disconnect</button>`:`<button class="btn" data-a="on" data-s="${s.id}">Connect</button>`}</div></div>`}).join('');
+ $('srcs').innerHTML=S(cur).map(s=>{const k=cur.mid+'|'+s.id,on=C[k];return `<div class="src card">${s.logo?LG(s,1):`<div class="lg" style="background:${s.col}">${s.ab}</div>`}<div class="bd"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${s.t}</b><span class="tag">${s.k}</span>${on?'<span class="tag ok">Connected</span>':''}</div><div class="mut" style="font-size:13.5px">${s.d}</div><div class="mut" style="font-size:12px;margin-top:2px">${s.via}</div>${on?`<div style="font-size:13px;margin-top:4px">${s.n} records · last synced ${tm(on)}</div>`:''}</div><div class="ac">${on?`<button class="btn ghost" data-a="sync" data-s="${s.id}">Sync now</button><button class="btn red" data-a="off" data-s="${s.id}">Disconnect</button>`:`<button class="btn" data-a="on" data-s="${s.id}">Connect</button>`}</div></div>`}).join('');
  const mine=L.filter(x=>x.m==cur.mid);$('log').innerHTML=mine.length?mine.map(x=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)">${tm(x.t)} · ${x.x}</div>`).join(''):'No activity yet.';drawDir()}
 function log(x){L.unshift({t:Date.now(),m:cur.mid,x});sv()}
 function flow(s){const d=$('dlg'),D=$('dl');let st=0;const nm=cur.n.split(' ')[0];
@@ -135,6 +238,7 @@ if(ok)go();else{$('cg').hidden=false;$('cgf').onsubmit=async e=>{e.preventDefaul
 $('dirr').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;DR=b.dataset.r;$('dirr').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==b));drawDir()};
 $('dirk').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;DK=b.dataset.k;drawDir()};
 $('dirq').oninput=e=>{DQ=e.target.value;drawDir()};
+$('plp').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;PQ=b.dataset.q;$('plq').value=PQ;PA_='All';$('pla').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.a=='All'));drawPl()};
 $('pla').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;PA_=b.dataset.a;$('pla').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==b));drawPl()};
 $('plk').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;PC=b.dataset.c;drawPl()};
 $('plq').oninput=e=>{PQ=e.target.value;drawPl()};
