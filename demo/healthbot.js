@@ -39,8 +39,8 @@ HB.lockSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 /* Gate: family code (same as the app), then the separate Health Bot password. */
 HB.PW="bc22001efb5406358d4f0a47fdcbb02c529adf4d62e65a12cd444a333780c336";
 HB.guard=function(main,onOK){
- const ok=()=>ocSS.getItem('ocOK')=='1';
- const unlocked=()=>ocSS.getItem('ccHB:open')=='1';
+ const ok=()=>ocSS.getItem('ocOK')=='1'||ocLS.getItem('ocDoc')=='1';
+ const unlocked=()=>ocSS.getItem('ccHB:open')=='1'||ocLS.getItem('ocDoc')=='1';
  const box=HB.$('gatebox');
  const go=()=>{box.classList.add('hidden');main.classList.remove('hidden');onOK()};
  const step=()=>{

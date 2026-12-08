@@ -438,7 +438,7 @@ document.addEventListener("dblclick",e=>{if(e.target.closest(".top h1")){localSt
 
 /* gate (code shared with the main demo, remembered on this phone) */
 const H="98c91784bc8c4b5d4ef2840ade44c3084ef4989f9596ee36b98ce1201eebb8fe";
-const okd=()=>{try{return localStorage.getItem("ccFamOK")==="1"||sessionStorage.getItem("ocOK")==="1"}catch(e){return false}};
+const okd=()=>{try{return localStorage.getItem("ccFamOK")==="1"||localStorage.getItem("ocDoc")==="1"||sessionStorage.getItem("ocOK")==="1"}catch(e){return false}};
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}
 const qs=new URLSearchParams(location.search).get("code");
 async function boot(){

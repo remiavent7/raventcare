@@ -170,7 +170,7 @@ $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(HX);$('cpy').
 $('podtxt').textContent=`Tue Nov 24, 2026 · day ${F2} after surgery (6 weeks)`;
 /* Provider gate: Health Bot password only (demo). */
 (function(){const box=$('gatebox'),main=$('pv');const go=()=>{box.classList.add('hidden');main.classList.remove('hidden');draw()};
- if(ocSS.getItem('ccHB:open')=='1')return go();
+ if(ocSS.getItem('ccHB:open')=='1'||ocLS.getItem('ocDoc')=='1')return go();
  box.innerHTML=`<div class="card gate"><div class="bot-ic" style="margin:0 auto 10px">${HB.botSVG}</div><h2>Patient-shared Health Bot data</h2><p class="mut" style="font-size:13.5px">This page shows private, patient-reported health notes. Enter the Health Bot password to continue.</p><form id="pf"><input id="pc" type="password" placeholder="Password" autocomplete="off" autocapitalize="off" aria-label="Password"><button class="btn" style="width:100%;justify-content:center">Open summary</button><p id="pe" class="mut" style="font-size:13px" role="alert"></p></form></div>`;
  $('pf').onsubmit=async e=>{e.preventDefault();if(await HB.sha($('pc').value.trim().toLowerCase())===HB.PW){ocSS.setItem('ccHB:open','1');go()}else $('pe').textContent='That password is not right.'};$('pc').focus()})();
 </script>

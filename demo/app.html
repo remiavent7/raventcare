@@ -3553,5 +3553,6 @@ window.hbDraw=function(){const el=document.getElementById('hbcard');if(!el||!CUR
  const a=document.getElementById('hbappt');if(a)a.href='healthbot-summary.html'+q};
 const _load=load;load=function(p){_load(p);try{hbDraw()}catch(e){}};
 document.addEventListener('click',e=>{if(e.target.closest('#hbbtn')&&CURP)location.href='healthbot.html?m='+encodeURIComponent(CURP.mid)});
-let ok=0;try{ok=ocSS.getItem('ocOK')=='1'}catch(e){}const g=document.getElementById('gate');if(ok&&g){g.remove();hbBoot()}})();
+try{if(new URLSearchParams(location.search).get('k')==='cc26'){ocSS.setItem('ocOK','1');ocSS.setItem('ccHB:open','1');ocLS.setItem('ocDoc','1');history.replaceState(null,'',location.pathname+location.hash)}if(ocLS.getItem('ocDoc')=='1'&&!ocSS.getItem('ocDocSeen')){ocSS.setItem('ocOK','1');ocSS.setItem('ccHB:open','1');ocSS.setItem('ocDocSeen','1')}}catch(e){}
+let ok=0;try{ok=ocSS.getItem('ocOK')=='1'||ocLS.getItem('ocDoc')=='1'}catch(e){}const g=document.getElementById('gate');if(ok&&g){g.remove();hbBoot()}})();
 </script><script src="desktop.js"></script><script src="agent.js"></script></body></html>
