@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://api.fontshare.com; font-src https://cdn.fontshare.com; img-src 'self' data: blob:; connect-src 'self'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>CollectCare Seed Deck</title>
+<link rel="icon" href="../logo.svg">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Satoshi,system-ui,sans-serif;background:#eef4fc;color:#0f2340;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.card{background:#fff;border:1px solid #d6e2f0;border-radius:16px;padding:32px 28px;max-width:380px;width:calc(100% - 48px);box-shadow:0 8px 30px rgba(15,35,64,.08)}
+img{height:34px}h1{font-size:22px;font-weight:900;margin:18px 0 6px}p{color:#4a5b73;font-size:15px;line-height:1.45;margin:0 0 18px}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #b9cbe3;border-radius:10px;margin-bottom:12px}
+input:focus{outline:none;border-color:#1f6fd1}
+button,.btn{display:block;width:100%;box-sizing:border-box;text-align:center;font:inherit;font-weight:700;font-size:16px;padding:12px;border:0;border-radius:10px;background:#1f6fd1;color:#fff;text-decoration:none;cursor:pointer}
+#msg{min-height:20px;margin:12px 0 0;font-size:14px}
+</style></head><body>
+<div class="card">
+<div style="display:flex;align-items:center;gap:8px"><img src="../logo.svg" alt=""><span style="font-weight:900;font-size:24px">Collect<span style="color:#1f6fd1">Care</span></span></div>
+<h1>Seed deck</h1>
+<form id="f"><p>Enter the access code from your teaser to open the CollectCare seed deck.</p>
+<input id="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Access code" required autofocus>
+<button id="go" type="submit">Open the deck</button><p id="msg"></p></form>
+<div id="ok" hidden><p>The deck is ready. If it did not open, tap below.</p><a id="open" class="btn" href="#">Open or download the deck</a></div>
+</div>
+<script src="deck.js"></script>
+</body></html>
