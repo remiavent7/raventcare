@@ -22,7 +22,7 @@ HB.load=mid=>{try{const d=JSON.parse(ocLS.getItem(HB.key(mid))||'null');if(d&&d.
 HB.save=(mid,d)=>{try{ocLS.setItem(HB.key(mid),JSON.stringify(d))}catch(e){alert('This browser could not save your note. Private browsing may block saving.')}};
 HB.member=()=>{const q=new URLSearchParams(location.search).get('m');let m=HB.MEM.find(x=>x.mid==q);if(!m){const last=ocLS.getItem('ccJB:last');m=HB.MEM.find(x=>x.mid==last)||HB.MEM[0]}if(!m.guest)ocLS.setItem('ccJB:last',m.mid);return m};
 HB.sha=async t=>{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return 'x'+h};
-HB.flags=e=>{const f=[];(e.symptoms||[]).forEach(s=>{if(HB.RED.includes(s))f.push(s)});if(e.pain>=8)f.push('Pain '+e.pain+' of 10');const t=parseFloat(e.vitals&&e.vitals.temp);if(t>=103)f.push('Temperature '+t+' F');const bp=(e.vitals&&e.vitals.bp||'').match(/(\d{2,3})\s*\/\s*(\d{2,3})/);if(bp&&(+bp[1]>=180||+bp[2]>=120))f.push('Blood pressure '+bp[1]+'/'+bp[2]);(e.pq||[]).concat(e.mh||[]).forEach(x=>{if(!x.al)return;if(x.crisis){if(!f.includes('Thoughts of self-harm'))f.push('Thoughts of self-harm')}else f.push(x.text.replace(/\?$/,'')+': '+x.a)});return f};
+HB.flags=e=>{const f=[];(e.symptoms||[]).forEach(s=>{if(HB.RED.includes(s))f.push(s)});if(e.pain>=8)f.push('Pain '+e.pain+' of 10');const t=parseFloat(e.vitals&&e.vitals.temp);if(t>=103)f.push('Temperature '+t+' F');const bp=(e.vitals&&e.vitals.bp||'').match(/(\d{2,3})\s*\/\s*(\d{2,3})/);if(bp&&(+bp[1]>=180||+bp[2]>=120))f.push('Blood pressure '+bp[1]+'/'+bp[2]);(e.pq||[]).concat(e.knee||[],e.mh||[]).forEach(x=>{if(!x.al)return;if(x.crisis){if(!f.includes('Thoughts of self-harm'))f.push('Thoughts of self-harm')}else f.push(x.text.replace(/\?$/,'')+': '+x.a)});return f};
 HB.alertHTML=f=>`<div class="alert" role="alert"><b>Please don't wait on this.</b> You noted: ${f.map(HB.esc).join(', ')}. Jerry notes are not watched by a doctor or nurse in real time, and Jerry does not contact your doctor. If your doctor asked about this, call their office today.
 <div class="row"><a class="btn red sm" href="tel:911">Call 911 for an emergency</a>${f.includes('Thoughts of self-harm')?'<a class="btn red sm" href="tel:988">Call or text 988 (crisis line)</a>':''}<a class="btn ghost sm" href="./?urgent=1">Nearest urgent care</a></div></div>`;
 HB.botSVG='<img src="bot.svg" alt="">';
@@ -112,18 +112,21 @@ HB.TPL={
   {text:'Is your weight up 3 lb or more since yesterday?',type:'yesno',alert:{v:'Yes'}},
   {text:'Short of breath lying flat or waking up breathless?',type:'yesno',alert:{v:'Yes'}},
   {text:'Ankle or leg swelling',type:'choice',opts:['None','Same as usual','Worse than usual'],alert:{v:'Worse than usual'}}]},
- mh:{name:'Mental health check-in',days:28,msg:'A short daily check-in on how you are doing emotionally. If you are ever in crisis, call or text 988 any time.',q:'MH'}
+ mh:{name:'Mental health check-in',days:28,msg:'A quick daily check-in on how you are doing emotionally. If you are ever in crisis, call or text 988 any time.',q:'MH'}
 };
 HB.MHC=['Not at all','A little','Quite a bit','Nearly all day'];
 HB.MH=[
  {id:'mh1',text:'Today, how much have you felt down, sad, or hopeless?',type:'choice',opts:HB.MHC,alert:{v:'Nearly all day'}},
- {id:'mh2',text:'Today, how much have you had little interest or pleasure in doing things?',type:'choice',opts:HB.MHC,alert:{v:'Nearly all day'}},
  {id:'mh3',text:'Today, how much have you felt nervous, anxious, or on edge?',type:'choice',opts:HB.MHC,alert:{v:'Nearly all day'}},
- {id:'mh4',text:'Have you been able to stop or control your worrying?',type:'choice',opts:['Yes','Mostly','Not really']},
- {id:'mh5',text:'How well are you coping today? (0 is not at all, 10 is very well)',type:'scale',alert:{op:'<=',v:2}},
- {id:'mh6',text:'Did you connect with someone you trust today?',type:'yesno'},
  {id:'mh7',text:'Any thoughts that you would be better off dead, or of hurting yourself?',type:'yesno',alert:{v:'Yes'},crisis:true}];
 HB.TPL.mh.q=HB.MH;
+HB.KNEE=[
+ {id:'kn1',text:'Which knee hurts?',type:'choice',opts:['Left','Right','Both']},
+ {id:'kn2',text:'Compared with yesterday, is your knee pain better, the same, or worse?',type:'choice',opts:['Better','About the same','Worse']},
+ {id:'kn3',text:'Is your knee swollen, red, or warm to the touch?',type:'yesno',alert:{v:'Yes'}},
+ {id:'kn4',text:'Can you put weight on it and walk?',type:'choice',opts:['Yes, normally','Yes, with a limp','Only a little','No'],alert:{v:'No'}},
+ {id:'kn5',text:'Does your knee feel stiff, lock, catch, or give way?',type:'yesno'},
+ {id:'kn6',text:'What helped your knee today?',type:'choice',opts:['Ice','Rest or raising it','Pain medicine','Exercises or stretching','Nothing helped']}];
 HB.mhOn=mid=>ocLS.getItem('ccJB:mh:'+mid)=='1';
 HB.setMH=(mid,on)=>on?ocLS.setItem('ccJB:mh:'+mid,'1'):ocLS.removeItem('ccJB:mh:'+mid);
 HB.qid=()=>'pq'+Math.random().toString(36).slice(2,8);
