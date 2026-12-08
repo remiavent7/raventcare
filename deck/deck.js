@@ -11,9 +11,9 @@
     e.preventDefault();m.textContent='Unlocking...';b.disabled=true;
     var code=c.value.trim().toLowerCase();
     try{
-      var d=await open('deck.bin',code),mo=await open('model.bin',code);
+      var d=await open('deck.bin',code),su=await open('summary.bin',code),mo=await open('model.bin',code);
       var a=document.getElementById('od');a.href=d;
-      var a2=document.getElementById('om');a2.href=mo;
+      var a2=document.getElementById('om');a2.href=mo;document.getElementById('os').href=su;
       document.getElementById('ok').hidden=false;f.hidden=true;
     }catch(err){m.textContent='That code did not work. Please check it and try again.';b.disabled=false;}
   });
