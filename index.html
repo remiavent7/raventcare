@@ -30,6 +30,9 @@ header nav a{text-decoration:none}
 h1{font-size:clamp(32px,5.2vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;max-width:17ch;font-weight:900}
 .lead{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:58ch;margin:0 0 26px}
 .status{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 16px;font-size:15px;font-weight:500}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:12px;font-size:15px}
+.btn:hover{background:#185bb0}
 .status i{width:9px;height:9px;border-radius:50%;background:var(--ac2);display:inline-block}
 section{padding:44px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.015em;margin:0 0 20px;font-weight:900}
@@ -69,7 +72,10 @@ footer .pp{width:100%;font-size:13px}
     <span class="eyebrow">A patient app from Ravent Care LLC</span>
     <h1>Your family's health records and insurance, in one place.</h1>
     <p class="lead">CollectCare helps patients and caregivers keep medical records, insurance coverage and care-team details together, controlled by the patient, so every visit starts with the right information.</p>
-    <span class="status"><i aria-hidden="true"></i>Private beta now · Launching in January 2027</span>
+    <div class="cta-row">
+      <a class="btn" href="mailto:remington@collectmycare.com?subject=Hello%20from%20collectmycare.com">Email us: remington@collectmycare.com</a>
+      <span class="status"><i aria-hidden="true"></i>Private beta now · Launching in January 2027</span>
+    </div>
   </div></div>
 
   <section aria-labelledby="what">
@@ -93,7 +99,7 @@ footer .pp{width:100%;font-size:13px}
       <dl id="contact">
         <div><dt>Company</dt><dd>Ravent Care LLC (dba CollectCare)</dd></div>
         <div><dt>Location</dt><dd>Redondo Beach, California, USA</dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:remington@collectmycare.com">remington@collectmycare.com</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:remington@collectmycare.com?subject=Hello%20from%20collectmycare.com">remington@collectmycare.com</a></dd></div>
       </dl>
     </div>
   </section>
@@ -103,6 +109,7 @@ footer .pp{width:100%;font-size:13px}
   <div class="wrap">
     <span>© 2026 Ravent Care LLC. All rights reserved.</span>
     <nav aria-label="Footer">
+      <a href="mailto:remington@collectmycare.com?subject=Hello%20from%20collectmycare.com">Contact us by email</a>
       <a href="/privacy.html">Privacy policy</a>
       <a href="/law.html">Your rights</a>
       <a href="/beta/">Beta sign in</a>
