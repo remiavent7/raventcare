@@ -143,7 +143,7 @@
       e.preventDefault(); const f = e.target;
       const { error } = await sb.auth.updateUser({ password: f.password.value });
       if (error) return authMsg(error.message);
-      f.reset(); log('Changed password'); const s = await sb.auth.getSession(); await enter(s.data.session); toast('Password updated');
+      recovering = false; f.reset(); log('Changed password'); const s = await sb.auth.getSession(); await enter(s.data.session); toast('Password updated');
     });
 
     $('#signOut').addEventListener('click', async () => { await log('Signed out'); await sb.auth.signOut(); });
@@ -1022,11 +1022,26 @@
   // ---------- start ----------
   const C = window.CC_CONFIG || {};
   if (!C.url || !C.anonKey || !window.supabase) { show('setup'); return; }
+  // Read the reset/confirm link details before Supabase clears them from the address bar.
+  const LP = new URLSearchParams((location.hash || '').replace(/^#/, '') + '&' + location.search.replace(/^\?/, ''));
+  let recovering = LP.get('type') === 'recovery';
+  const linkErr = LP.get('error_code') || LP.get('error');
   sb = window.supabase.createClient(C.url, C.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   wire(); initAuthForms(); if (NAT) wireNative();
   sb.auth.onAuthStateChange((evt, session) => {
-    if (evt === 'PASSWORD_RECOVERY') { show('auth'); authTab('reset'); return; }
+    if (evt === 'PASSWORD_RECOVERY') { recovering = true; $('#nav').hidden = true; show('auth'); authTab('reset'); authMsg('Choose a new password (at least 12 characters), then select Save password.', false); return; }
     if (evt === 'SIGNED_OUT') { if (NAT) { clearReminders(); localStorage.removeItem('cc_faceid'); unlockUi(); } user = null; members = []; items = []; docs = []; clearTimeout(idleT); $('#nav').hidden = true; show('auth'); authTab('in'); }
   });
-  sb.auth.getSession().then(r => enter(r.data.session)).catch(() => show('auth'));
+  if (linkErr) {
+    history.replaceState(null, '', location.pathname);
+    show('auth'); authTab('in');
+    authMsg(/expired|otp|invalid|denied/i.test(linkErr + ' ' + (LP.get('error_description') || ''))
+      ? 'That email link has expired or was already used. Links work once, for 1 hour, and only the newest one works. Enter your email and select Forgot password? to get a fresh link.'
+      : 'That link didn\u2019t work: ' + (LP.get('error_description') || linkErr).replace(/\+/g, ' '));
+  } else {
+    sb.auth.getSession().then(r => {
+      if (recovering) { $('#nav').hidden = true; show('auth'); authTab('reset'); authMsg('Choose a new password (at least 12 characters), then select Save password.', false); return; }
+      enter(r.data.session);
+    }).catch(() => show('auth'));
+  }
 })();
