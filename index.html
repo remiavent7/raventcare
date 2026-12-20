@@ -45,6 +45,7 @@ h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.015em;margin:0 0 20px;font-
 dl{margin:0;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:8px 22px}
 dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 dl div:last-child{border-bottom:0}
+#contact,#company{scroll-margin-top:80px}dd a{overflow-wrap:anywhere}
 dt{font-weight:700}
 dd{margin:0;color:var(--mut);overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mut)}
@@ -52,7 +53,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer .pp{width:100%;font-size:13px}
 @media (max-width:820px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.hero{padding:48px 0 40px}}
-@media (max-width:480px){header nav .hide-s{display:none}dl div{grid-template-columns:1fr;gap:2px}}
+@media (max-width:480px){header nav a[href="#company"]{display:none}dl div{grid-template-columns:1fr;gap:2px}}
 </style>
 <script src="/stats.js" defer></script></head>
 <body>
@@ -98,6 +99,7 @@ footer .pp{width:100%;font-size:13px}
       <dl id="contact">
         <div><dt>Company</dt><dd>Ravent Care LLC (dba CollectCare)</dd></div>
         <div><dt>Location</dt><dd>Redondo Beach, California, USA</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:remington@collectmycare.com">remington@collectmycare.com</a></dd></div>
       </dl>
     </div>
   </section>
