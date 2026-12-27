@@ -281,12 +281,99 @@
   }
   function apptCard(m) {
     const U = upcoming(m), f = first(m.full_name), q = '?m=' + encodeURIComponent(m.id);
-    return `<div class="card apptc" id="s-appts"><div class="fh2"><h2>Upcoming appointments</h2><button class="btn ghost sm" data-act="addAppt">Add appointment</button></div>` +
+    return `<div class="card apptc" id="s-appts"><div class="fh2"><h2>Upcoming appointments</h2><div class="bkbtns">${isAdmin ? '<button class="btn sm" data-act="bookTest">Book a visit (test)</button>' : ''}<button class="btn ghost sm" data-act="addAppt">Add appointment</button></div></div>` +
       (U.length ? U.map(a => { const dt = new Date(a.data.date + 'T12:00'), jv = jerryData(m.id).visit || {}, sent = jv.sent && jv.sent.for === a.data.date && jv.date === a.data.date, dn = Math.round((new Date(a.data.date + 'T12:00') - new Date(localDay() + 'T12:00')) / 864e5);
-        const nudge = !sent && dn <= 3 ? `<div class="sendnote"><span>Send ${esc(f)}\u2019s Jerry summary so the office has it before the visit.</span><button class="btn sm" data-act="sendSum" data-id="${a.id}">Send to doctor</button></div>` : '';
-        return `<div class="ap"><div class="apd"><span>${dt.toLocaleDateString('en-US', { month: 'short' })}</span><b>${dt.getDate()}</b></div><div class="apb"><b>${esc(a.data.reason || 'Appointment')}${a.data.with ? ' \u00b7 ' + esc(a.data.with) : ''}</b><div class="mut small">${esc(apptWhen(a))}${a.data.where ? ' \u00b7 ' + esc(a.data.where) : ''}</div>
-        ${nudge}<div class="apa"><button class="lnk small" data-act="sendSum" data-id="${a.id}">${sent ? 'Summary sent \u00b7 send update' : 'Send Jerry summary to doctor'}</button><button class="lnk small" data-act="qr">Check-in QR</button><button class="lnk small" data-act="ics" data-id="${a.id}">Add to calendar</button><button class="lnk small" data-act="editItem" data-id="${a.id}">Edit</button></div></div></div>`; }).join('')
+        const test = !!a.data.test, nudge = !test && !sent && dn <= 3 ? `<div class="sendnote"><span>Send ${esc(f)}\u2019s Jerry summary so the office has it before the visit.</span><button class="btn sm" data-act="sendSum" data-id="${a.id}">Send to doctor</button></div>` : '';
+        return `<div class="ap"><div class="apd"><span>${dt.toLocaleDateString('en-US', { month: 'short' })}</span><b>${dt.getDate()}</b></div><div class="apb">${test ? '<span class="tag bktag">Test \u00b7 not a real visit</span>' : ''}<b>${esc(a.data.reason || 'Appointment')}${a.data.with ? ' \u00b7 ' + esc(a.data.with) : ''}</b><div class="mut small">${esc(apptWhen(a))}${a.data.where ? ' \u00b7 ' + esc(a.data.where) : ''}</div>
+        ${nudge}<div class="apa">${test ? `<button class="lnk small" data-act="cancelTest" data-id="${a.id}">Cancel test visit</button></div></div></div>` : `<button class="lnk small" data-act="sendSum" data-id="${a.id}">${sent ? 'Summary sent \u00b7 send update' : 'Send Jerry summary to doctor'}</button><button class="lnk small" data-act="qr">Check-in QR</button><button class="lnk small" data-act="ics" data-id="${a.id}">Add to calendar</button><button class="lnk small" data-act="editItem" data-id="${a.id}">Edit</button></div></div></div>`}`; }).join('')
         : `<p class="mut small">No upcoming appointments for ${esc(f)}. Add one to get a calendar reminder, a check-in QR code and a visit summary from Jerry. Online booking comes later.</p>`) + '</div>';
+  }
+
+  // ---------- Test booking (owner account only) ----------
+  // Uses NexHealth's demo practice once the server function is on; until then, built-in sample times.
+  // The person's name and insurance are shown on screen but are never sent to the demo practice.
+  const NEX = !!(window.CC_CONFIG && window.CC_CONFIG.nexhealth);
+  const BK_TYPES = [['Primary care visit', 'c_pcp'], ['Specialist visit', 'c_spec'], ['Therapy or counseling', 'c_ther']];
+  let bk = null;
+  async function callBook(body) {
+    const { data, error } = await sb.functions.invoke('booking', { body });
+    if (error) { let j = {}; try { j = await error.context.json(); } catch (e) { } throw new Error(j.error || 'The demo practice is not answering right now.'); }
+    if (data && data.error) throw new Error(data.error);
+    return data || {};
+  }
+  function sampleSlots() {
+    const P = [{ id: 'a', name: 'Dr. Sample Lee' }, { id: 'b', name: 'Dr. Sample Rivera' }], S = [], d = new Date(); d.setHours(0, 0, 0, 0);
+    for (let n = 0; n < 7;) {
+      d.setDate(d.getDate() + 1); if (d.getDay() % 6 === 0) continue;
+      P.forEach((p, i) => (i ? [[10, 0], [13, 30], [15, 0]] : [[9, 0], [9, 30], [11, 0], [14, 0], [16, 30]]).forEach(([h, mi], k) => {
+        if ((n + k + i) % 4 === 3) return; // leave some times taken, like a real calendar
+        const st = new Date(d); st.setHours(h, mi); S.push({ time: st.toISOString(), end_time: new Date(st.getTime() + 18e5).toISOString(), provider_id: p.id });
+      })); n++;
+    }
+    return { practice: 'CollectCare Sample Practice', providers: P, slots: S };
+  }
+  async function openBook(m) {
+    const p = primaryIns(items.filter(x => x.member_id === m.id));
+    bk = { m, ins: p, type: 0, prov: null, day: null, slot: null, step: 1, busy: false };
+    const d = $('#bookDlg'); d.innerHTML = '<p class="mut" role="status">Finding open times\u2026</p>'; d.showModal();
+    try { Object.assign(bk, NEX ? await callBook({ action: 'slots' }) : sampleSlots()); } catch (e) { bk = null; d.innerHTML = `<div class="fdh"><h2>Booking test</h2><button class="lnk" data-bk="close">Close</button></div><p class="mut">${esc(e.message)}</p>`; return; }
+    bk.prov = (bk.providers[0] || {}).id; drawBook();
+  }
+  const bkTime = s => new Date(s.time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const bkDay = s => new Date(s.time).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  function bkIns() {
+    if (!bk.ins) return `<div class="bkins"><b>No insurance saved for ${esc(first(bk.m.full_name))}</b><span class="mut small">You can still finish the test.</span></div>`;
+    const d = bk.ins.data, c = d[BK_TYPES[bk.type][1]];
+    const st = d.coverage === 'active' ? '<span class="tag ok">Active' + (checkedOn(d) ? ' \u00b7 checked ' + esc(checkedOn(d)) : '') + '</span>' : '';
+    return `<div class="bkins"><div class="bkih"><b>${esc(d.payer_name || d.plan || 'Your insurance')}</b>${st}</div><span class="mut small">${esc([d.payer_name && d.plan !== d.payer_name ? d.plan : '', d.member_id ? 'Member ID ending ' + String(d.member_id).replace(/[^a-z0-9]/gi, '').slice(-4) : ''].filter(Boolean).join(' \u00b7 '))}</span><span class="small">${c ? 'Your plan lists <b>' + esc(c) + '</b> for this type of visit.' : 'No cost is saved for this type of visit.'}</span></div>`;
+  }
+  function drawBook() {
+    const d = $('#bookDlg'), prov = bk.providers.find(x => x.id === bk.prov) || {}, mine = bk.slots.filter(s => s.provider_id === bk.prov);
+    const days = [...new Set(mine.map(s => localDay(s.time)))]; if (!days.includes(bk.day)) bk.day = days[0] || null;
+    const T = ['Pick a time', 'Review your visit', 'Test visit booked'][bk.step - 1];
+    let h = `<div class="fdh"><div><h2 tabindex="-1">${T}</h2><p class="mut small">For ${esc(first(bk.m.full_name))} \u00b7 ${esc(bk.practice)}</p></div><button class="lnk" data-bk="close">Close</button></div>
+      <p class="bknote"><b>Test only.</b> ${NEX ? 'NexHealth\u2019s demo practice. No real office will see this visit.' + (bk.sampled ? ' The demo calendar had no open times, so these times are samples.' : '') : 'Sample doctors and times. Nothing is sent to NexHealth or a real office.'}</p>`;
+    if (bk.step === 1) {
+      h += `<p class="bkl">Type of visit</p><div class="bkr">${BK_TYPES.map((t, i) => `<button class="chip${i === bk.type ? ' on' : ''}" aria-pressed="${i === bk.type}" data-bk="type" data-v="${i}">${t[0]}</button>`).join('')}</div>
+        <p class="bkl">Doctor</p><div class="bkr">${bk.providers.map(p => `<button class="chip${p.id === bk.prov ? ' on' : ''}" aria-pressed="${p.id === bk.prov}" data-bk="prov" data-v="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>`;
+      h += days.length ? `<p class="bkl">Day</p><div class="bkr bkdays">${days.map(x => `<button class="chip${x === bk.day ? ' on' : ''}" aria-pressed="${x === bk.day}" data-bk="day" data-v="${x}">${new Date(x + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</button>`).join('')}</div>
+        <p class="bkl">Open times</p><div class="bkt">${mine.filter(s => localDay(s.time) === bk.day).map(s => `<button class="btn ghost" data-bk="slot" data-v="${bk.slots.indexOf(s)}">${bkTime(s)}</button>`).join('')}</div>` : '<p class="mut">No open times for this doctor. Try another one.</p>';
+    } else {
+      const s = bk.slot;
+      h += `<dl class="bkd"><div><dt>When</dt><dd>${bkDay(s)}, ${bkTime(s)}</dd></div><div><dt>Doctor</dt><dd>${esc(prov.name)}</dd></div><div><dt>Visit</dt><dd>${BK_TYPES[bk.type][0]}</dd></div></dl><p class="bkl">Insurance</p>${bkIns()}`;
+      h += bk.step === 2 ? `<p class="mut small">Your name and insurance stay in CollectCare and are not sent. A sample practice can\u2019t be checked against your plan\u2019s network.</p><div class="drow"><button class="btn ghost" data-bk="back">Back</button><button class="btn" data-bk="book">Book test visit</button></div>`
+        : `<p class="small">Saved under Upcoming appointments with a Test label.${bk.nexId ? ' NexHealth demo booking number ' + esc(bk.nexId) + '.' : ''}</p><div class="drow"><button class="btn" data-bk="close">Done</button></div>`;
+    }
+    d.innerHTML = h; d.scrollTop = 0;
+  }
+  async function onBookClick(e) {
+    const d = $('#bookDlg'), t = e.target.closest('[data-bk]'); if (!t) { if (e.target === d) d.close(); return; }
+    const a = t.dataset.bk, v = t.dataset.v; if (a === 'close') return d.close();
+    if (!bk || bk.busy) return;
+    if (a === 'type') bk.type = +v;
+    if (a === 'prov') bk.prov = bk.providers.find(p => String(p.id) === v).id;
+    if (a === 'day') bk.day = v;
+    if (a === 'slot') { bk.slot = bk.slots[+v]; bk.step = 2; }
+    if (a === 'back') bk.step = 1;
+    if (a === 'book') {
+      bk.busy = true; busy(t, true); t.textContent = 'Booking\u2026';
+      try {
+        const s = bk.slot, r = NEX ? await callBook({ action: 'book', slot: s }) : {}, x = new Date(s.time);
+        const data = { date: localDay(s.time), time: String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0'), with: bk.providers.find(p => p.id === bk.prov).name, where: bk.practice, reason: 'TEST: ' + BK_TYPES[bk.type][0], notes: 'Test booking. Not a real appointment.', test: true };
+        if (r.id) data.nex_id = bk.nexId = String(r.id);
+        const q = await sb.from('items').insert({ member_id: bk.m.id, kind: 'visit', data }); if (q.error) throw q.error;
+        log('Booked test visit', first(bk.m.full_name)); bk.step = 3; await loadAll();
+      } catch (er) { bk.busy = false; drawBook(); throw er; }
+      bk.busy = false;
+    }
+    drawBook();
+    if (a === 'slot' || a === 'back' || a === 'book') $('#bookDlg h2').focus(); else { const f = $(`#bookDlg [data-bk="${a}"][data-v="${v}"]`); if (f) f.focus(); }
+  }
+  async function cancelTest(it, m) {
+    if (!await confirmBox('Cancel this test visit?', 'It will be removed from ' + first(m.full_name) + '\u2019s appointments.', 'Cancel test visit')) return;
+    if (it.data.nex_id && NEX) await callBook({ action: 'cancel', id: it.data.nex_id });
+    const { error } = await sb.from('items').delete().eq('id', it.id); if (error) return fail(error);
+    log('Canceled test visit', first(m.full_name)); await loadAll(); toast('Test visit canceled');
   }
 
   // Use it before you lose it: built from the plan year and what this family entered.
@@ -751,6 +838,10 @@
         Object.keys(v).forEach(k => { if (!v[k]) delete v[k]; });
         const r = await sb.from('items').insert({ member_id: m.id, kind: 'visit', data: v }); if (r.error) return fail(r.error);
         log('Added appointment', first(m.full_name)); await loadAll(); toast('Appointment saved');
+      } else if (act === 'bookTest') {
+        if (m) await openBook(m);
+      } else if (act === 'cancelTest') {
+        const it = items.find(x => x.id === t.dataset.id); if (it) await cancelTest(it, m);
       } else if (act === 'editHome') {
         await editHome();
       } else if (act === 'jerry') {
@@ -983,6 +1074,7 @@
       try { if (v === 'activity') await renderActivity(); if (v === 'settings') await renderSettings(); if (v === 'admin') await renderAdmin(); if (v === 'family') await loadAll(); } catch (e) { fail(e); }
     }));
     $('#vFamily').addEventListener('click', onFamilyClick);
+    $('#bookDlg').addEventListener('click', e => onBookClick(e).catch(fail));
     $('#findDlg').addEventListener('click', e => onFindClick(e).catch(fail));
     $('#dsk').addEventListener('click', e => {
       const j = e.target.closest('[data-jump]'), v = e.target.closest('[data-view]');
