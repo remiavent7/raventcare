@@ -5,5 +5,5 @@ window.CC_CONFIG = {
   benefits: true,
   // Turn on after the "booking" Edge Function and NEXHEALTH_API_KEY (sandbox key) secret are set up in Supabase.
   // While off, the owner's test booking uses built-in sample doctors and times.
-  nexhealth: false
+  nexhealth: true
 };
