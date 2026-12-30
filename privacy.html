@@ -22,44 +22,65 @@ footer{max-width:980px;margin:auto;padding:0 18px 30px;font-size:13px;color:var(
 <main>
 <span class="tag ac">Plain-language privacy policy</span>
 <h1>How CollectCare handles your health information</h1>
-<p class="mut">Last updated December 2, 2026. This is a draft written for the CollectCare demo. A healthcare attorney should review it before launch.</p>
+<p class="mut">Last updated December 30, 2026. This page covers our website and the CollectCare private beta. It describes what they do today. If a feature isn't on this page, please don't assume we have it.</p>
 <div class="card"><h2>The short version</h2>
 <ul class="list">
-<li><b>We never sell your data.</b> Not to advertisers, data brokers, drug companies or anyone else.</li>
-<li><b>Nothing connects without your OK.</b> You choose each account to link, and you see exactly what we will pull in before you approve it.</li>
-<li><b>You can turn it off any time.</b> Disconnect any account in one tap. You can also delete everything we hold about you.</li>
-<li><b>We only use your data to help you.</b> We use it to show your benefits, care, bills and reminders. We don't use it for ads.</li>
-<li><b>If something goes wrong, we tell you.</b> If your information is ever exposed, we will notify you, and the FTC, as the law requires.</li>
-</ul></div>
+<li><b>We don't sell your data.</b> Not to advertisers, data brokers, drug companies or anyone else.</li>
+<li><b>You decide what goes in.</b> In the beta you type in or upload your own information. CollectCare does not connect to your patient portal, Medicare, lab or pharmacy today.</li>
+<li><b>We check with your insurer only when you ask.</b> That happens when you tap "Check with my insurer."</li>
+<li><b>You can delete your account in the app.</b> That also deletes the profiles, records and files saved in it.</li>
+<li><b>We don't use your health information for ads.</b> We use it to show your insurance, care and family records, and to run and protect the app.</li>
+<li><b>If your health information is exposed, we will tell you.</b> We will notify you, and the FTC, as the law requires.</li></ul></div>
 <div class="g2">
-<div class="card"><h2>What we collect</h2><ul class="list">
-<li>Your insurance card details, plan and benefits</li><li>Your photo ID details: ID type, name, last 4 digits, expiration date and issuing state. We use these to confirm the insurance card belongs to you. We don't keep a copy of the ID photo.</li><li>Claims and what you have paid toward your deductible</li><li>Visits, diagnoses, medications, allergies and lab results from your doctors</li><li>Prescriptions and refills from your pharmacy</li><li>Appointments you book through CollectCare</li><li>Your account info: name, email, phone, and family members you add</li><li>Your location, only when you tap "Nearest urgent care" and allow it. We use it to sort the list by distance. We don't save it.</li></ul></div>
-<div class="card"><h2>Where it comes from</h2><ul class="list">
-<li><b>You.</b> For example, when you scan your card or type in your info.</li>
-<li><b>Accounts you connect.</b> These include your health plan, Medicare, your doctors' patient portals, your lab and your pharmacy. Each one uses the official patient access connections that federal rules require them to offer.</li>
-<li><b>Your doctor's office.</b> Only if your practice uses CollectCare, and only for check-in and scheduling.</li></ul></div>
+<div class="card"><h2>What we collect</h2>
+<ul class="list">
+<li><b>Account:</b> your name, email and home address, including its ZIP code and map location</li>
+<li><b>Family profiles:</b> names, birth dates and how each person is related to you</li>
+<li><b>Insurance:</b> plan, member ID, group number, the policyholder's name and birth date, and the costs and balances you enter</li>
+<li><b>Health:</b> doctors, medications, allergies, conditions, vaccines, visits, appointments and notes you add</li>
+<li><b>Files:</b> documents and photos you upload</li>
+<li><b>Insurer results:</b> the benefits your insurer sends back when you ask for a check</li>
+<li><b>Activity:</b> a list of actions in your account, such as adding a record. It can include a family member's first name or a city.</li>
+<li><b>Location:</b> only if you tap to use it in the care search and allow it. Your device turns it into a nearby ZIP code. We don't save your exact location, but the ZIP code is saved in your browser and used for the search.</li>
+<li><b>Jerry daily notes:</b> these stay in the browser or phone app you used. They are not saved to your CollectCare account.</li></ul></div>
+<div class="card"><h2>Where it comes from</h2>
+<ul class="list">
+<li><b>You.</b> You type it in, take a photo or upload a file.</li>
+<li><b>Your insurer.</b> Only when you tap "Check with my insurer."</li></ul><p class="mut" style="margin-bottom:0">We plan to offer connections to health plans, patient portals, labs and pharmacies later. We will update this page before any of them go live.</p></div>
 </div>
 <div class="card"><h2>Who we share with</h2>
 <p>We share your information only in these cases:</p>
-<ul class="list"><li><b>When you tell us to.</b> For example, sharing your check-in code with a clinic, or giving a caregiver access.</li>
-<li><b>Companies that help us run CollectCare.</b> These include secure cloud hosting and identity checks. They must sign contracts that limit use to running CollectCare and require HIPAA-level protection.</li>
-<li><b>When the law requires it.</b> For example, a valid court order. We will tell you unless the law forbids it.</li></ul>
-<p class="mut" style="margin-bottom:0">We never share your data for marketing, and we never sell it. We don't use your health data to train outside AI models.</p></div>
+<ul class="list">
+<li><b>When you choose to.</b> For example, when you show your check-in code to a clinic. Anyone who scans it can see your name, birth date, address and insurance details, plus allergies and medications if you include them. If you tap Directions, Google Maps gets your home address.</li>
+<li><b>When you check your benefits.</b> We send the member's name, birth date and member ID, and the policyholder's details if different, to Stedi, a company that passes the request to your insurer.</li>
+<li><b>When you search for care.</b> We send ZIP codes and the type of care to a National Library of Medicine directory. We don't send your name.</li>
+<li><b>Companies that run our systems.</b> Supabase handles beta sign-in and stores account information and files. GitHub hosts our web pages, and Fontshare supplies the lettering. Like any website host, they can see your internet (IP) address.</li>
+<li><b>When the law requires it.</b> For example, a valid court order. We will tell you unless the law forbids it.</li></ul><p class="mut" style="margin-bottom:0">We plan to have health-privacy contracts with the companies that handle health information for us before a wider launch. Until then, please don't assume HIPAA-level protection. We don't share your data for marketing, and we don't use your health data to train AI models.</p></div>
 <div class="card"><h2>Website visitor counts</h2>
-<p>Our public web pages, such as the home page, the demo and the video tour, use GoatCounter to count visits. It sets no cookies and does not track you across other websites. It counts the page you opened, the site that sent you, your browser and device type, language, screen size and country, and the name of the link or QR code you used. It does not store your IP address, and it never sees your health information.</p>
+<p>Our public web pages, such as the home page, the demo and the video tour, use GoatCounter to count visits. It sets no cookies and does not track you across other websites. It counts the page you opened, the site that sent you, your browser and device type, language, screen size and country, and the name of the link or QR code you used. It does not store your IP address. It holds it in memory for up to 8 hours to tell repeat visits apart. We do not send it your health information.</p>
 <p class="mut" style="margin-bottom:0">We do not use it on the private beta pages that hold your family's health information.</p></div>
 <div class="g2">
-<div class="card"><h2>Your choices and rights</h2><ul class="list">
-<li><b>See it.</b> View everything we hold about you.</li><li><b>Download it.</b> Get a copy in a standard format.</li><li><b>Fix it.</b> Ask us to correct something that's wrong.</li><li><b>Disconnect.</b> Unlink any account. We stop pulling new data right away.</li><li><b>Delete it.</b> Close your account and we erase your data within 30 days, except what the law makes us keep.</li></ul></div>
-<div class="card"><h2>Family and caregivers</h2><ul class="list">
-<li>Parents or guardians can manage a child's account until the child turns 18.</li><li>Adult family members, including a 19-year-old, must approve their own connections.</li><li>A caregiver, such as an adult child helping a parent on Medicare, can get access only with that person's permission or a legal healthcare proxy.</li><li>You can remove a caregiver at any time.</li></ul></div>
+<div class="card"><h2>Your choices and rights</h2>
+<ul class="list">
+<li><b>See it.</b> Your profiles, records and files are in the app.</li>
+<li><b>Download it.</b> Get a copy of your account records as a data file (JSON). Links to your documents in that file work for one hour. Jerry notes download separately.</li>
+<li><b>Fix it.</b> You can edit what you entered. Email us if you need help.</li>
+<li><b>Delete it.</b> Deleting your account in Settings removes its profiles, records and files from the app right away. Copies in our hosting company's backups or logs may take longer to clear.</li>
+<li><b>Delete Jerry notes too.</b> They stay on your device after you sign out or delete your account, so delete them on the Jerry page first.</li></ul></div>
+<div class="card"><h2>Family and caregivers</h2>
+<ul class="list">
+<li>The person who opens the account controls every family profile in it.</li>
+<li>Only add someone if you are their parent or guardian, or have their permission.</li>
+<li>Family members and caregivers can't have their own access to a shared profile today. Please don't share your password.</li>
+<li>We plan to add separate access for adults and caregivers, with each person's permission.</li></ul></div>
 </div>
 <div class="card"><h2>How we protect it</h2>
-<div class="g3"><div><b>Encrypted</b><p class="mut">Your data is encrypted in transit and at rest.</p></div><div><b>Locked down</b><p class="mut">Accounts use two-step sign-in. Staff access is limited and logged.</p></div><div><b>Tested</b><p class="mut">We run regular security reviews and outside testing, and follow HIPAA Security Rule practices.</p></div></div></div>
+<div class="g3"><div><b>Encrypted</b><p class="mut">Information saved to your account is encrypted when it is sent and where it is stored. This does not cover Jerry notes, which stay on your device.</p></div><div><b>Sign-in</b><p class="mut">The beta is by invitation. Passwords need at least 12 characters, and you are signed out after 20 minutes without activity. Two-step sign-in is optional. You can turn it on in Settings.</p></div><div><b>Access</b><p class="mut">Our database rules let each account open only its own records. The people who run CollectCare's systems can technically reach stored information, and we don't yet keep a separate log of that access.</p></div></div><p class="mut" style="margin-bottom:0">We have not had outside security testing yet. We plan to have it done before a wider launch. No system is perfectly secure.</p></div>
 <div class="card"><h2>Which laws apply</h2>
-<p>When you use CollectCare on your own to collect your records, the FTC Health Breach Notification Rule and California health privacy laws (CMIA and CCPA) protect your data. When CollectCare works for a doctor's office or health plan, HIPAA also applies. We sign a Business Associate Agreement with them.</p>
-<p class="mut" style="margin:0">Federal rules require health apps to tell you, in plain language, how they use and share your data before you connect. They also require apps to get your consent and let you revoke it. This page and our connect screen are built to do that. Learn more at <a href="https://healthit.gov/faq/will-educating-patients-about-privacy-and-security-risks-posed-third-party-apps-patient-chooses/" target="_blank" rel="noopener">HealthIT.gov</a> and the <a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/ftc-finalizes-changes-health-breach-notification-rule" target="_blank" rel="noopener">FTC</a>.</p></div>
-<div class="card"><h2>Questions</h2><p style="margin:0">Email <a href="mailto:privacy@collectmycare.com">privacy@collectmycare.com</a> or write to CollectCare Privacy, Redondo Beach, CA. We reply within 10 business days. If we change this policy in a way that affects you, we will tell you first and ask again before using your data in a new way.</p></div>
+<p>CollectCare is not a doctor's office or a health plan. When you use it on your own, HIPAA generally does not protect the information you put in it. We believe the FTC Health Breach Notification Rule and California's medical privacy law (CMIA) apply to us.</p>
+<p class="mut" style="margin:0">We do not run CollectCare for doctors' offices or health plans today. If that changes, we will update this page first. Learn more about health apps and privacy at <a href="https://healthit.gov/faq/will-educating-patients-about-privacy-and-security-risks-posed-third-party-apps-patient-chooses/" target="_blank" rel="noopener">HealthIT.gov</a> and the <a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/ftc-finalizes-changes-health-breach-notification-rule" target="_blank" rel="noopener">FTC</a>.</p></div>
+<div class="card"><h2>Questions</h2>
+<p style="margin:0">Email <a href="mailto:privacy@collectmycare.com">privacy@collectmycare.com</a> or write to CollectCare Privacy, Redondo Beach, CA. We aim to reply within 10 business days. If we change this policy in a way that affects you, we will tell you first and ask before using your data in a new way.</p></div>
 </main>
 <footer>© 2026 Ravent Care LLC (dba CollectCare). <a href="/">Home</a> · <a href="privacy.html">Privacy policy</a> · <a href="law.html">Your rights</a><br>Patent pending · U.S. App. No. 64/208,010</footer>
 <script>document.querySelectorAll('nav a[data-p="privacy"]').forEach(a=>{a.classList.add('on')})</script>
