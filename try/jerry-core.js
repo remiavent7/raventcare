@@ -100,12 +100,12 @@ HB.TPL={
  bp:{name:'High blood pressure',days:30,msg:'Please take your blood pressure each morning, sitting quietly for 5 minutes first.',q:[
   {text:'Morning blood pressure, top number',type:'number',unit:'mmHg',alert:{op:'>=',v:160}},
   {text:'Morning blood pressure, bottom number',type:'number',unit:'mmHg',alert:{op:'>=',v:100}},
-  {text:'Did you take your blood pressure medicine today?',type:'yesno',alert:{v:'No'}},
+  {text:'Did you take your blood pressure medication today?',type:'yesno',alert:{v:'No'}},
   {text:'Any headache, blurry vision, or dizziness?',type:'yesno',alert:{v:'Yes'}}]},
  dm:{name:'Diabetes',days:30,msg:'Please check your sugar before breakfast and answer these each day.',q:[
   {text:'Blood sugar before breakfast',type:'number',unit:'mg/dL',alert:{op:'>=',v:250}},
   {text:'Any low sugar today (shaky, sweaty, confused)?',type:'yesno',alert:{v:'Yes'}},
-  {text:'Did you take your diabetes medicine today?',type:'yesno',alert:{v:'No'}},
+  {text:'Did you take your diabetes medication today?',type:'yesno',alert:{v:'No'}},
   {text:'Did you check your feet for sores?',type:'yesno'}]},
  hf:{name:'Heart failure',days:30,msg:'Please weigh yourself each morning after using the bathroom, before eating.',q:[
   {text:'Morning weight',type:'number',unit:'lb'},
@@ -126,7 +126,7 @@ HB.KNEE=[
  {id:'kn3',text:'Is your knee swollen, red, or warm to the touch?',type:'yesno',alert:{v:'Yes'}},
  {id:'kn4',text:'Can you put weight on it and walk?',type:'choice',opts:['Yes, normally','Yes, with a limp','Only a little','No'],alert:{v:'No'}},
  {id:'kn5',text:'Does your knee feel stiff, lock, catch, or give way?',type:'yesno'},
- {id:'kn6',text:'What helped your knee today?',type:'choice',opts:['Ice','Rest or raising it','Pain medicine','Exercises or stretching','Nothing helped']}];
+ {id:'kn6',text:'What helped your knee today?',type:'choice',opts:['Ice','Rest or raising it','Pain medication','Exercises or stretching','Nothing helped']}];
 HB.mhOn=mid=>ocLS.getItem('ccJB:mh:'+mid)=='1';
 HB.setMH=(mid,on)=>on?ocLS.setItem('ccJB:mh:'+mid,'1'):ocLS.removeItem('ccJB:mh:'+mid);
 HB.qid=()=>'pq'+Math.random().toString(36).slice(2,8);
