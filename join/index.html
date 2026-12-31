@@ -53,9 +53,17 @@ input:not([type=checkbox]),select{width:100%;min-height:48px;font:inherit;font-s
 section{padding:64px 0;border-top:1px solid var(--line)}
 section h2{font-size:clamp(26px,3.2vw,38px);line-height:1.12;letter-spacing:-.022em;margin:0 0 28px;font-weight:900;max-width:20ch}
 .white{background:#fff}
-.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:0}
-.moments dt{font-size:20px;line-height:1.3;font-weight:900;margin-bottom:8px}
-.moments dd{margin:0;color:var(--mut)}
+.lead-f{display:grid;grid-template-columns:1fr 1.45fr;gap:52px;align-items:center}
+.lead-f h2{margin-bottom:18px}.lead-f p{margin:0 0 14px;color:var(--mut);max-width:44ch}
+.shots{margin:0;background:var(--bg);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.shots img,.trio img{display:block;width:100%;height:auto;border-radius:12px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}
+.trio img{border:1px solid var(--line);margin-bottom:18px}
+h3{font-size:20px;line-height:1.3;font-weight:900;margin:0 0 8px}
+.trio p{margin:0;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin:32px 0 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.cols ul{margin:0;padding-left:20px;color:var(--mut)}.cols li{margin-bottom:9px}
 .split{display:grid;grid-template-columns:1fr 1.25fr;gap:52px}
 .split h2{margin:0}
 ol{margin:0;padding:0;list-style:none;counter-reset:n}
@@ -79,10 +87,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .photo img{aspect-ratio:auto;height:220px;object-position:50% 26%;border-radius:16px}
  .photo figcaption{font-size:12px;margin-top:5px}
  h1{margin-bottom:10px}.form{padding:20px}
- .moments,.split{grid-template-columns:1fr;gap:26px}
+ .lead-f,.trio,.split{grid-template-columns:1fr;gap:26px}
+ .trio{gap:40px;margin-top:44px}.shots{padding:18px;gap:14px}
  section{padding:46px 0}
 }
-@media (max-width:480px){.pair{grid-template-columns:1fr;gap:0}}
+@media (min-width:481px) and (max-width:860px){.trio>div{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;grid-template-rows:auto 1fr}.trio img{grid-row:1/3;margin:0}}
+@media (max-width:480px){.pair,.cols{grid-template-columns:1fr;gap:0}.cols{gap:24px}.shots{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 <script src="/stats.js" defer></script>
@@ -97,7 +107,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <div class="wrap hero">
   <div>
     <h1>Every family appointment. <span>All in one app.</span></h1>
-    <p class="lead">Your kids, your parents, you. Keep everyone's visits together, so you know who's going where, and when.</p>
+    <p class="lead">Your kids, your parents, you. Keep everyone's visits together, with their doctors, insurance and medicines in the same place.</p>
   </div>
   <figure class="photo">
     <img src="family.jpg" width="1200" height="900" alt="A dad, a mom holding her phone, their two young children and their grandmother laughing at the breakfast table">
@@ -127,15 +137,46 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </div>
 
 <section class="white" aria-labelledby="m"><div class="wrap">
-  <h2 id="m">For the weeks when everyone has a visit</h2>
-  <dl class="moments">
-    <div><dt>"What time is Mom's appointment?"</dt><dd>Open her profile. The date, time, doctor and place are right there.</dd></div>
-    <div><dt>"Is Dad's eye exam on your calendar?"</dt><dd>Save the visit in CollectCare, then add it to your phone's calendar.</dd></div>
-    <div><dt>"Do you have her insurance card?"</dt><dd>Her plan, member ID and medicines are in the same app as her checkup.</dd></div>
-  </dl>
+  <div class="lead-f">
+    <div>
+      <h2 id="m">"What time is Mom's appointment?"</h2>
+      <p>Pick a family member and see what's coming up: the date, time, doctor and place. Add any visit to your phone's calendar with one tap.</p>
+      <p>You add the visits yourself for now. One account can hold your kids, your parents and you.</p>
+    </div>
+    <figure class="shots">
+      <img src="app-family.webp" width="788" height="882" loading="lazy" alt="Family screen with five people: Dana, Mark, Ella, Owen and Ruth. Ruth is selected.">
+      <img src="app-visits.webp" width="788" height="750" loading="lazy" alt="Ruth's upcoming appointments: a heart checkup on April 13 at 9:30 AM and an eye exam on April 22 at 2:00 PM, each with an Add to calendar button.">
+    </figure>
+  </div>
+  <div class="trio">
+    <div><img src="app-checkin.webp" width="788" height="650" loading="lazy" alt="Check-in screen with a code to show at the front desk.">
+      <h3>"Do you have her insurance card?"</h3><p>Her plan and member ID are saved in her profile. Show the screen or a check-in code at the front desk, so you're not digging for the card.</p></div>
+    <div><img src="app-benefits.webp" width="788" height="650" loading="lazy" alt="Benefits screen showing $900 of a $1,500 deductible met and $1,350 of a $5,000 out-of-pocket maximum.">
+      <h3>"Have we met the deductible?"</h3><p>See how much of the deductible is paid and what a visit may cost. Type it in, or ask the insurer from the app if the plan supports it.</p></div>
+    <div><img src="app-summary.webp" width="788" height="650" loading="lazy" alt="One-page visit summary made from daily notes, with the reason for the visit at the top.">
+      <h3>"How has she been feeling?"</h3><p>Write a quick note each day. Before the visit, the app puts your notes on one page you can show, print or email to the office.</p></div>
+  </div>
+  <p class="note">Real screens from the private beta. The family, plan and doctors shown are made up.</p>
 </div></section>
 
-<section aria-labelledby="h"><div class="wrap split">
+<section aria-labelledby="a"><div class="wrap split">
+  <h2 id="a">Also in the app</h2>
+  <div class="cols">
+    <div><h3>In the beta today</h3><ul>
+      <li>Search for doctors and urgent care by ZIP code</li>
+      <li>Medicines, allergies, conditions and vaccines for each person</li>
+      <li>Photos of insurance cards, lab reports and other papers</li>
+      <li>A copy of your records to download, or delete it all, whenever you want</li>
+    </ul></div>
+    <div><h3>Not ready yet</h3><ul>
+      <li>Booking a visit online</li>
+      <li>Bringing in records from patient portals</li>
+      <li>Confirming that a doctor is in your plan's network. Call the office or your plan to check.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="white" aria-labelledby="h"><div class="wrap split">
   <h2 id="h">How it works</h2>
   <ol>
     <li><b>Add your family</b>Make a profile for yourself, your kids or a parent you help.</li>
@@ -144,7 +185,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </ol>
 </div></section>
 
-<section class="white" aria-labelledby="q"><div class="wrap split">
+<section aria-labelledby="q"><div class="wrap split">
   <h2 id="q">Good to know</h2>
   <div>
     <details open><summary>When can I use it?</summary><p>CollectCare is in a private, invite-only beta now. Join the waitlist and we'll email you when it opens to more people.</p></details>
