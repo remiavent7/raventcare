@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Join the CollectCare waitlist</title>
-<meta name="description" content="Keep every family appointment in one app. Join the CollectCare waitlist and we'll email you when it opens.">
+<title>CollectCare: 2 quick questions</title>
+<meta name="description" content="Tell us what would help your family's healthcare most. Two taps and submit, no email needed.">
 <link rel="icon" href="/logo.svg">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -50,9 +50,16 @@ input:not([type=checkbox]),select{width:100%;min-height:48px;font:inherit;font-s
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done{display:none}.done p{margin:0 0 8px;color:var(--mut)}
 .done svg{width:44px;height:44px;margin-bottom:8px}
-.joined .done{display:block}.joined>form{display:none}
+.joined .done{display:block}.joined>form,.joined>#end{display:none}
 .done h3{margin:18px 0 12px}.done h3 small{font-weight:500;font-size:15px;color:var(--mut)}
 [hidden]{display:none!important}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{padding:0;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.01em;margin-bottom:9px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts label{position:relative;margin:0;cursor:pointer}.opts input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:46px;height:100%;font-size:16px;font-weight:700;line-height:1.2;background:#fff;border:1.5px solid #9fb3cc;border-radius:12px;padding:6px 12px}
+.opts input:checked+span{border-color:var(--ac);background:var(--ac);color:#fff}.opts input:focus-visible+span{outline:3px solid var(--ac2);outline-offset:2px}
+@media(hover:hover){.opts input:not(:checked):hover+span{border-color:var(--ac);background:#f3f8fe}}
+#end:focus{outline:0}#end p{margin:0 0 16px;color:var(--mut)}
 .five{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-weight:700;font-size:18px;line-height:1.3}
 .five li{counter-increment:n;display:flex;align-items:center;gap:10px}
 .five li::before{content:counter(n);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:15px;font-weight:900}
@@ -94,6 +101,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media (min-width:481px) and (max-width:860px){.trio>div{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;grid-template-rows:auto 1fr}.trio img{grid-row:1/3;margin:0}}
 @media (max-width:480px){.pair,.cols{grid-template-columns:1fr;gap:0}.cols{gap:24px}.shots{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(max-width:860px){.soon{margin-top:0}fieldset{margin-bottom:12px}legend{font-size:18px;margin-bottom:7px}.opts{gap:7px}.opts span{min-height:44px;font-size:15px;padding:5px 11px}#survey .fine{font-size:13px;line-height:1.4;margin-top:9px}}
+@media(max-width:480px){header .wrap{min-height:52px}}
 </style>
 <script src="/stats.js" defer></script>
 </head>
@@ -107,9 +116,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <div class="wrap hero">
   <div>
     <h1>Five ways we'll make your family's healthcare <span>easier.</span></h1>
-    <ol class="five">
-      <li>Appointments</li><li>Prescriptions</li><li>Insurance coverage</li><li>Medicare benefits</li><li>Jerry the health bot</li>
-    </ol>
     <p class="soon">Launching January 2027. Some features will come later. <a href="#a">See what's ready</a></p>
   </div>
   <figure class="photo">
@@ -117,11 +123,22 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <figcaption>People shown are AI-generated models.</figcaption>
   </figure>
   <div class="form" id="join">
-    <form novalidate>
-      <h2>Waitlist members get in first</h2>
-      <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="err"></div>
+    <form id="survey" novalidate>
+      <fieldset><legend>Which would help your family most?</legend><div class="opts"><label><input type="radio" name="help" value="appointments"><span>Appointments</span></label><label><input type="radio" name="help" value="prescriptions"><span>Prescriptions</span></label><label><input type="radio" name="help" value="insurance"><span>Insurance coverage</span></label><label><input type="radio" name="help" value="medicare"><span>Medicare benefits</span></label><label><input type="radio" name="help" value="jerry"><span>Jerry the health bot</span></label><label><input type="radio" name="help" value="none"><span>None of these</span></label></div></fieldset>
+      <fieldset><legend>Would you use one app for all of this?</legend><div class="opts"><label><input type="radio" name="use" value="would_pay"><span>Yes, and I'd pay</span></label><label><input type="radio" name="use" value="if_free"><span>Yes, if it's free</span></label><label><input type="radio" name="use" value="not_sure"><span>Not sure</span></label><label><input type="radio" name="use" value="no"><span>No</span></label></div></fieldset>
+      <p class="err" id="err0" role="alert"></p>
+      <button class="btn" type="submit">Submit</button>
+      <p class="fine">For adults 18 and older. No name or email needed. <a href="/privacy.html">Privacy policy</a></p>
+    </form>
+    <div id="end" tabindex="-1" hidden>
+      <h2>Thank you. Your answers are in.</h2>
+      <p id="pv0" hidden><b>Preview only: nothing was saved.</b></p>
+      <p>Want to know when CollectCare opens? Leave your email. It's optional and isn't linked to your answers.</p>
+    </div>
+    <form id="mail" novalidate hidden>
+      <div class="f"><label for="email">Email <small>(optional)</small></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="err"></div>
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <label class="ok"><input type="checkbox" id="agree" required aria-describedby="err"><span>I'm 18 or older. Email me when CollectCare opens, plus occasional updates. I can unsubscribe any time.</span></label>
+      <label class="ok"><input type="checkbox" id="agree" aria-describedby="err"><span>I'm 18 or older. Email me when CollectCare opens, plus occasional updates. I can unsubscribe any time.</span></label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit">Join the waitlist</button>
       <p class="fine">We never sell your email. <a href="/privacy.html">Privacy policy</a></p>
@@ -130,14 +147,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0ea5c6"/><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>You're on the list.</h2>
       <p>We'll email you when CollectCare opens.</p>
-      <form id="extra" novalidate>
-        <h3>Two quick questions <small>(optional)</small></h3>
-        <div class="f"><label for="who">Who is it for?</label><select id="who" name="who"><option value="">Choose one</option><option value="self">Me</option><option value="kids">My kids</option><option value="parent">A parent</option><option value="kids_and_parent">My kids and a parent</option><option value="other">Someone else</option></select></div>
-        <div class="f"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" maxlength="60"></div>
-        <p class="err" id="err2" role="alert"></p>
-        <button class="btn" type="submit">Send answers</button>
-      </form>
-      <p id="thanks" role="status" hidden><b>Thank you. That's everything.</b></p>
       <p id="pv" style="margin-top:14px" hidden><b>Preview only: nothing was saved.</b></p>
     </div>
   </div>
@@ -183,7 +192,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
 </div></section>
 
-<section class="close" aria-labelledby="c"><div class="wrap"><h2 id="c">Know when. Know where.</h2><a class="btn" href="#join">Join the waitlist</a></div></section>
+<section class="close" aria-labelledby="c"><div class="wrap"><h2 id="c">Know when. Know where.</h2><a class="btn" href="#join">Answer 2 quick questions</a></div></section>
 </main>
 
 <footer><div class="wrap">
@@ -197,7 +206,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 (function(){
   var URL_='https://daqzvlifoudigehdqknt.supabase.co/rest/v1/rpc/', KEY='sb_publishable_fPRBvvBb82imUlnNtHFB0w_dehrE01U';
   var LIVE=/^(www\.)?collectmycare\.com$/.test(location.hostname);
-  var box=document.getElementById('join'), form=box.querySelector('form'), err=document.getElementById('err'), btn=form.querySelector('button');
+  var box=document.getElementById('join'), form=document.getElementById('mail'), err=document.getElementById('err'), btn=form.querySelector('button');
   var $=function(i){return document.getElementById(i)};
   // Which ad or link brought the visitor. Letters, numbers, dashes only.
   var q=new URLSearchParams(location.search);
@@ -214,16 +223,19 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     return fetch(URL_+name,{method:'POST',signal:c&&c.signal,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(data)})
       .then(function(r){clearTimeout(t);if(!r.ok)throw 0},function(x){clearTimeout(t);throw x});
   }
-  // Optional answers after joining.
-  $('extra').addEventListener('submit',function(e){
-    e.preventDefault();var f=this,b=f.querySelector('button'),who=$('who').value,first=$('first').value.trim();
-    function ok(){f.hidden=true;$('thanks').hidden=false}
-    $('err2').textContent='';
-    if(!LIVE||$('website').value||(!who&&!first))return ok();
-    b.disabled=true;b.textContent='Sending...';
-    send('add_waitlist_answers',{p_key:key,p_first_name:first||null,p_who:who||null}).then(ok)
-      .catch(function(){$('err2').textContent="You're on the list, but your answers didn't go through. Please try again."})
-      .then(function(){b.disabled=false;b.textContent='Send answers'});
+  // Survey: two taps and Submit. Its random key only stops double counting; it is never sent with an email.
+  var sv=$('survey'), sid=newKey(), sb=sv.querySelector('button');
+  function pick(n){var x=sv.querySelector('input[name='+n+']:checked');return x&&x.value}
+  sv.addEventListener('change',function(){$('err0').textContent=''});
+  sv.addEventListener('submit',function(e){
+    e.preventDefault();var h=pick('help'),u=pick('use');
+    if(!h||!u){$('err0').textContent='Please tap one answer for '+(!h&&!u?'each question.':!h?'the first question.':'the second question.');sv.querySelector('input[name='+(h?'use':'help')+']').focus();return}
+    function ok(){sv.hidden=true;$('end').hidden=form.hidden=false;if(!LIVE)$('pv0').hidden=false;$('end').focus({preventScroll:true});if(box.getBoundingClientRect().top<0)box.scrollIntoView();
+      if(LIVE&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'survey-finished',title:'Survey finished',event:true})}
+    if(!LIVE)return ok();
+    sb.disabled=true;sb.textContent='Sending...';
+    send('save_survey',{p_key:sid,p_help:h,p_use:u,p_source:src||null}).then(ok,function(){$('err0').textContent="That didn't go through. Please try again."})
+      .then(function(){sb.disabled=false;sb.textContent='Submit'});
   });
   form.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid');err.textContent=''});
   form.addEventListener('submit',function(e){
