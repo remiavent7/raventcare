@@ -50,7 +50,13 @@ input:not([type=checkbox]),select{width:100%;min-height:48px;font:inherit;font-s
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .done{display:none}.done p{margin:0 0 8px;color:var(--mut)}
 .done svg{width:44px;height:44px;margin-bottom:8px}
-.joined .done{display:block}.joined form{display:none}
+.joined .done{display:block}.joined>form{display:none}
+.done h3{margin:18px 0 12px}.done h3 small{font-weight:500;font-size:15px;color:var(--mut)}
+[hidden]{display:none!important}
+.five{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-weight:700;font-size:18px;line-height:1.3}
+.five li{counter-increment:n;display:flex;align-items:center;gap:10px}
+.five li::before{content:counter(n);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:15px;font-weight:900}
+.soon{font-size:15px;line-height:1.45;color:var(--mut);margin:16px 0 0}
 section{padding:64px 0;border-top:1px solid var(--line)}
 section h2{font-size:clamp(26px,3.2vw,38px);line-height:1.12;letter-spacing:-.022em;margin:0 0 28px;font-weight:900;max-width:20ch}
 .white{background:#fff}
@@ -76,10 +82,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:860px){
  .wrap{padding:0 20px}
  .hero{grid-template-columns:1fr;gap:20px;padding-top:20px;padding-bottom:48px}
- .photo{grid-column:1;grid-row:auto;order:-1}
+ .photo{grid-column:1;grid-row:auto;order:3}
  .photo img{aspect-ratio:auto;height:220px;object-position:50% 26%;border-radius:16px}
  .photo figcaption{font-size:12px;margin-top:5px}
- h1{margin-bottom:10px}.form{padding:20px}
+ h1{font-size:clamp(28px,7.6vw,40px);margin-bottom:12px}.form{padding:16px 18px}.form h2{font-size:20px;margin-bottom:10px}.f{margin-bottom:10px}.ok{font-size:14px;margin-bottom:12px}
+ .hero{gap:14px;padding-top:16px}.five{font-size:15px;gap:7px 12px}.five li{gap:8px}.five li::before{width:22px;height:22px;font-size:13px}.soon{font-size:13px;margin-top:10px}
  .lead-f,.trio,.split{grid-template-columns:1fr;gap:26px}
  .trio{gap:40px;margin-top:44px}.shots{padding:18px;gap:14px}
  section{padding:46px 0}
@@ -99,9 +106,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <main>
 <div class="wrap hero">
   <div>
-    <h1>Manage all your family's healthcare <span>in one place.</span></h1>
-    <p class="lead">Your kids, your parents, you. Keep everyone's visits together, with their doctors, insurance and medications in the same place.</p>
-    <p class="lead more">Appointments are just the start. CollectCare is the center of your family's healthcare.</p>
+    <h1>Five ways we'll make your family's healthcare <span>easier.</span></h1>
+    <ol class="five">
+      <li>Appointments</li><li>Prescriptions</li><li>Insurance coverage</li><li>Medicare benefits</li><li>Jerry the health bot</li>
+    </ol>
+    <p class="soon">Launching January 2027. Some features will come later. <a href="#a">See what's ready</a></p>
   </div>
   <figure class="photo">
     <img src="family.jpg" width="1200" height="900" alt="A dad, a mom holding her phone, their two young children and their grandmother laughing at the breakfast table">
@@ -109,12 +118,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </figure>
   <div class="form" id="join">
     <form novalidate>
-      <h2>Be first to know when it opens</h2>
+      <h2>Waitlist members get in first</h2>
       <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="err"></div>
-      <div class="pair">
-        <div class="f"><label for="first">First name <small>(optional)</small></label><input id="first" name="first" autocomplete="given-name" maxlength="60"></div>
-        <div class="f"><label for="who">Who is it for? <small>(optional)</small></label><select id="who" name="who"><option value="">Choose one</option><option value="self">Me</option><option value="kids">My kids</option><option value="parent">A parent</option><option value="kids_and_parent">My kids and a parent</option><option value="other">Someone else</option></select></div>
-      </div>
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <label class="ok"><input type="checkbox" id="agree" required aria-describedby="err"><span>I'm 18 or older. Email me when CollectCare opens, plus occasional updates. I can unsubscribe any time.</span></label>
       <p class="err" id="err" role="alert"></p>
@@ -124,8 +129,16 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <div class="done" tabindex="-1" role="status">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0ea5c6"/><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>You're on the list.</h2>
-      <p>We'll email you when CollectCare opens. There's nothing else to do.</p>
-      <p id="pv" hidden><b>Preview only: nothing was saved.</b></p>
+      <p>We'll email you when CollectCare opens.</p>
+      <form id="extra" novalidate>
+        <h3>Two quick questions <small>(optional)</small></h3>
+        <div class="f"><label for="who">Who is it for?</label><select id="who" name="who"><option value="">Choose one</option><option value="self">Me</option><option value="kids">My kids</option><option value="parent">A parent</option><option value="kids_and_parent">My kids and a parent</option><option value="other">Someone else</option></select></div>
+        <div class="f"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" maxlength="60"></div>
+        <p class="err" id="err2" role="alert"></p>
+        <button class="btn" type="submit">Send answers</button>
+      </form>
+      <p id="thanks" role="status" hidden><b>Thank you. That's everything.</b></p>
+      <p id="pv" style="margin-top:14px" hidden><b>Preview only: nothing was saved.</b></p>
     </div>
   </div>
 </div>
@@ -182,7 +195,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <script>
 (function(){
-  var URL_='https://daqzvlifoudigehdqknt.supabase.co/rest/v1/rpc/join_waitlist', KEY='sb_publishable_fPRBvvBb82imUlnNtHFB0w_dehrE01U';
+  var URL_='https://daqzvlifoudigehdqknt.supabase.co/rest/v1/rpc/', KEY='sb_publishable_fPRBvvBb82imUlnNtHFB0w_dehrE01U';
   var LIVE=/^(www\.)?collectmycare\.com$/.test(location.hostname);
   var box=document.getElementById('join'), form=box.querySelector('form'), err=document.getElementById('err'), btn=form.querySelector('button');
   var $=function(i){return document.getElementById(i)};
@@ -192,6 +205,26 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   function fail(msg,el){err.textContent=msg;if(el){el.setAttribute('aria-invalid','true');el.focus()}}
   function done(){box.classList.add('joined');if(!LIVE)$('pv').hidden=false;var d=box.querySelector('.done');d.focus({preventScroll:true});box.scrollIntoView({block:'nearest'});
     if(LIVE&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'waitlist-joined',title:'Waitlist joined',event:true})}
+  // Random one-time key, so this visitor alone can add the optional answers after joining.
+  function newKey(){var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+    return Array.prototype.map.call(b,function(x){return(x+256).toString(16).slice(1)}).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')}
+  var key=newKey(), keyFor='';
+  function send(name,data){
+    var c=window.AbortController?new AbortController():null, t=setTimeout(function(){c&&c.abort()},15000);
+    return fetch(URL_+name,{method:'POST',signal:c&&c.signal,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(data)})
+      .then(function(r){clearTimeout(t);if(!r.ok)throw 0},function(x){clearTimeout(t);throw x});
+  }
+  // Optional answers after joining.
+  $('extra').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,b=f.querySelector('button'),who=$('who').value,first=$('first').value.trim();
+    function ok(){f.hidden=true;$('thanks').hidden=false}
+    $('err2').textContent='';
+    if(!LIVE||$('website').value||(!who&&!first))return ok();
+    b.disabled=true;b.textContent='Sending...';
+    send('add_waitlist_answers',{p_key:key,p_first_name:first||null,p_who:who||null}).then(ok)
+      .catch(function(){$('err2').textContent="You're on the list, but your answers didn't go through. Please try again."})
+      .then(function(){b.disabled=false;b.textContent='Send answers'});
+  });
   form.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid');err.textContent=''});
   form.addEventListener('submit',function(e){
     e.preventDefault();err.textContent='';
@@ -200,11 +233,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     if(!$('agree').checked)return fail('Please check the box so we can email you.',$('agree'));
     if($('website').value||!LIVE)return done();
     btn.disabled=true;btn.textContent='Joining...';
-    var c=window.AbortController?new AbortController():null, t=setTimeout(function(){c&&c.abort()},15000);
-    fetch(URL_,{method:'POST',signal:c&&c.signal,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({p_email:email,p_first_name:$('first').value.trim()||null,p_who:$('who').value||null,p_source:src||null,p_agreed:true})})
-      .then(function(r){if(!r.ok)throw 0;done()})
+    if(keyFor&&keyFor!==email)key=newKey();
+    keyFor=email;
+    send('join_waitlist_with_key',{p_email:email,p_key:key,p_source:src||null,p_agreed:true}).then(done)
       .catch(function(){fail("That didn't go through. Please try again in a minute.")})
-      .then(function(){clearTimeout(t);btn.disabled=false;btn.textContent='Join the waitlist'});
+      .then(function(){btn.disabled=false;btn.textContent='Join the waitlist'});
   });
 })();
 </script>
