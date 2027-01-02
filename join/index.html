@@ -59,7 +59,7 @@ fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{padding:0;font-si
 .opts span{display:flex;align-items:center;min-height:46px;height:100%;font-size:16px;font-weight:700;line-height:1.2;background:#fff;border:1.5px solid #9fb3cc;border-radius:12px;padding:6px 12px}
 .opts input:checked+span{border-color:var(--ac);background:var(--ac);color:#fff}.opts input:focus-visible+span{outline:3px solid var(--ac2);outline-offset:2px}
 @media(hover:hover){.opts input:not(:checked):hover+span{border-color:var(--ac);background:#f3f8fe}}
-#end:focus{outline:0}#end p{margin:0 0 16px;color:var(--mut)}
+legend small{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--mut);margin-top:3px}#end:focus{outline:0}#end p{margin:0 0 16px;color:var(--mut)}
 .five{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-weight:700;font-size:18px;line-height:1.3}
 .five li{counter-increment:n;display:flex;align-items:center;gap:10px}
 .five li::before{content:counter(n);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:15px;font-weight:900}
@@ -124,16 +124,16 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </figure>
   <div class="form" id="join">
     <form id="survey" novalidate>
-      <fieldset><legend>Which would help your family most?</legend><div class="opts"><label><input type="radio" name="help" value="appointments"><span>Appointments</span></label><label><input type="radio" name="help" value="prescriptions"><span>Prescriptions</span></label><label><input type="radio" name="help" value="insurance"><span>Insurance coverage</span></label><label><input type="radio" name="help" value="medicare"><span>Medicare benefits</span></label><label><input type="radio" name="help" value="jerry"><span>Jerry the health bot</span></label><label><input type="radio" name="help" value="none"><span>None of these</span></label></div></fieldset>
-      <fieldset><legend>Would you use one app for all of this?</legend><div class="opts"><label><input type="radio" name="use" value="would_pay"><span>Yes, and I'd pay</span></label><label><input type="radio" name="use" value="if_free"><span>Yes, if it's free</span></label><label><input type="radio" name="use" value="not_sure"><span>Not sure</span></label><label><input type="radio" name="use" value="no"><span>No</span></label></div></fieldset>
+      <fieldset><legend>What would help your family? <small>Tap as many as you like.</small></legend><div class="opts"><label><input type="checkbox" name="help" value="appointments"><span>Appointments</span></label><label><input type="checkbox" name="help" value="prescriptions"><span>Prescriptions</span></label><label><input type="checkbox" name="help" value="records"><span>Medical records</span></label><label><input type="checkbox" name="help" value="insurance"><span>Insurance coverage</span></label><label><input type="checkbox" name="help" value="medicare"><span>Medicare benefits</span></label><label><input type="checkbox" name="help" value="benefits"><span>Benefits and costs</span></label><label><input type="checkbox" name="help" value="elder_care"><span>Caring for an aging parent</span></label><label><input type="checkbox" name="help" value="family_care"><span>Managing the family's care</span></label><label><input type="checkbox" name="help" value="find_doctor"><span>Finding a doctor</span></label><label><input type="checkbox" name="help" value="visit_notes"><span>Notes for the doctor</span></label><label><input type="checkbox" name="help" value="jerry"><span>Jerry the health bot</span></label><label><input type="checkbox" name="help" value="none"><span>None of these</span></label></div></fieldset>
       <p class="err" id="err0" role="alert"></p>
       <button class="btn" type="submit">Submit</button>
       <p class="fine">For adults 18 and older. No name or email needed. <a href="/privacy.html">Privacy policy</a></p>
     </form>
     <div id="end" tabindex="-1" hidden>
-      <h2>Thank you. Your answers are in.</h2>
+      <h2>Thank you so much.</h2>
+      <p>Caring for a family takes so much of your time, and we're truly grateful you shared some of it with us. What you told us will help shape CollectCare.</p>
       <p id="pv0" hidden><b>Preview only: nothing was saved.</b></p>
-      <p>Want to know when CollectCare opens? Leave your email. It's optional and isn't linked to your answers.</p>
+      <p>If you'd like to know when CollectCare opens, we'd love to tell you. Your email is optional and isn't linked to your answers.</p>
     </div>
     <form id="mail" novalidate hidden>
       <div class="f"><label for="email">Email <small>(optional)</small></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="err"></div>
@@ -146,7 +146,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <div class="done" tabindex="-1" role="status">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0ea5c6"/><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>You're on the list.</h2>
-      <p>We'll email you when CollectCare opens.</p>
+      <p>Thank you for joining us. We'll email you when CollectCare opens.</p>
       <p id="pv" style="margin-top:14px" hidden><b>Preview only: nothing was saved.</b></p>
     </div>
   </div>
@@ -192,7 +192,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
 </div></section>
 
-<section class="close" aria-labelledby="c"><div class="wrap"><h2 id="c">Know when. Know where.</h2><a class="btn" href="#join">Answer 2 quick questions</a></div></section>
+<section class="close" aria-labelledby="c"><div class="wrap"><h2 id="c">Know when. Know where.</h2><a class="btn" href="#join">Answer 1 quick question</a></div></section>
 </main>
 
 <footer><div class="wrap">
@@ -223,18 +223,20 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     return fetch(URL_+name,{method:'POST',signal:c&&c.signal,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(data)})
       .then(function(r){clearTimeout(t);if(!r.ok)throw 0},function(x){clearTimeout(t);throw x});
   }
-  // Survey: two taps and Submit. Its random key only stops double counting; it is never sent with an email.
+  // Survey: tap any number, then Submit. Its random key only stops double counting; it is never sent with an email.
   var sv=$('survey'), sid=newKey(), sb=sv.querySelector('button');
-  function pick(n){var x=sv.querySelector('input[name='+n+']:checked');return x&&x.value}
-  sv.addEventListener('change',function(){$('err0').textContent=''});
+  function picks(){return Array.prototype.map.call(sv.querySelectorAll('input:checked'),function(x){return x.value})}
+  // "None of these" clears the others, and the others clear it.
+  sv.addEventListener('change',function(e){$('err0').textContent='';
+    if(e.target.checked)Array.prototype.forEach.call(sv.querySelectorAll('input:checked'),function(x){if((x.value==='none')!==(e.target.value==='none'))x.checked=false})});
   sv.addEventListener('submit',function(e){
-    e.preventDefault();var h=pick('help'),u=pick('use');
-    if(!h||!u){$('err0').textContent='Please tap one answer for '+(!h&&!u?'each question.':!h?'the first question.':'the second question.');sv.querySelector('input[name='+(h?'use':'help')+']').focus();return}
+    e.preventDefault();var h=picks();
+    if(!h.length){$('err0').textContent='Please tap at least one.';sv.querySelector('input').focus();return}
     function ok(){sv.hidden=true;$('end').hidden=form.hidden=false;if(!LIVE)$('pv0').hidden=false;$('end').focus({preventScroll:true});if(box.getBoundingClientRect().top<0)box.scrollIntoView();
       if(LIVE&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'survey-finished',title:'Survey finished',event:true})}
     if(!LIVE)return ok();
     sb.disabled=true;sb.textContent='Sending...';
-    send('save_survey',{p_key:sid,p_help:h,p_use:u,p_source:src||null}).then(ok,function(){$('err0').textContent="That didn't go through. Please try again."})
+    send('save_survey_picks',{p_key:sid,p_picks:h,p_source:src||null}).then(ok,function(){$('err0').textContent="That didn't go through. Please try again."})
       .then(function(){sb.disabled=false;sb.textContent='Submit'});
   });
   form.addEventListener('input',function(e){e.target.removeAttribute('aria-invalid');err.textContent=''});
